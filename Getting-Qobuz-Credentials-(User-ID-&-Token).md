@@ -1,5 +1,3 @@
-# Getting Qobuz Credentials (User ID & Token)
-
 This guide explains how to obtain your Qobuz User ID and User Auth Token required to configure octo-fiesta with Qobuz.
 
 ## Prerequisites

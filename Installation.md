@@ -1,0 +1,211 @@
+# Installation
+
+This guide covers all installation methods for octo-fiesta.
+
+## Requirements
+
+- A running Subsonic-compatible server (developed and tested with [Navidrome](https://www.navidrome.org/))
+- Credentials for at least one music provider (or use SquidWTF which requires no credentials):
+  - **Deezer**: ARL token from browser cookies ([see guide](Getting-Deezer-Credentials-(ARL-Token)))
+  - **Qobuz**: User ID + User Auth Token from browser localStorage ([see guide](Getting-Qobuz-Credentials-(User-ID-&-Token)))
+  - **SquidWTF**: No credentials needed
+- Docker and Docker Compose (recommended) **or** [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) for manual installation
+
+---
+
+## Docker Installation (Recommended)
+
+The easiest way to run octo-fiesta is with Docker Compose.
+
+### Step 1 - Create your environment file
+
+```bash
+cp .env.example .env
+```
+
+### Step 2 - Edit the `.env` file
+
+Configure your settings:
+
+```bash
+# Navidrome/Subsonic server URL
+SUBSONIC_URL=http://your-navidrome-server:4533
+
+# Path where downloaded songs will be stored on the host
+DOWNLOAD_PATH=./downloads
+
+# Music service provider (Deezer, Qobuz, or SquidWTF)
+MUSIC_SERVICE=SquidWTF
+
+# === External Playlists (optional) ===
+ENABLE_EXTERNAL_PLAYLISTS=true  # Enable/disable playlist support (default: true)
+PLAYLISTS_DIRECTORY=playlists    # Directory name for M3U files (default: playlists)
+
+# === SquidWTF Configuration (no credentials needed!) ===
+SQUIDWTF_SOURCE=Qobuz         # Backend: Qobuz or Tidal (default: Qobuz)
+SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS
+
+# === Qobuz Configuration (if using Qobuz) ===
+QOBUZ_USER_AUTH_TOKEN=your-qobuz-token
+QOBUZ_USER_ID=your-qobuz-user-id
+QOBUZ_QUALITY=FLAC  # FLAC, FLAC_24_HIGH, FLAC_24_LOW, FLAC_16, MP3_320
+
+# === Deezer Configuration (if using Deezer) ===
+DEEZER_ARL=your-deezer-arl-token
+DEEZER_QUALITY=FLAC  # FLAC, MP3_320, MP3_128
+```
+
+See the [Configuration](Configuration) page for detailed explanations of all settings.
+
+### Step 3 - Start the container
+
+```bash
+docker-compose up -d
+```
+
+The proxy will be available at `http://localhost:5274`.
+
+### Step 4 - Configure your Subsonic client
+
+Point your Subsonic client to `http://localhost:5274` instead of your Navidrome server directly.
+
+> **Important**: Make sure the `DOWNLOAD_PATH` points to a directory that Navidrome can scan, so downloaded songs appear in your library.
+
+### Updating
+
+To update to the latest version:
+
+```bash
+docker-compose pull
+docker-compose up -d
+```
+
+---
+
+## Manual Installation
+
+If you prefer to run octo-fiesta without Docker.
+
+### Step 1 - Clone the repository
+
+```bash
+git clone https://github.com/V1ck3s/octo-fiesta.git
+cd octo-fiesta
+```
+
+### Step 2 - Restore dependencies
+
+```bash
+dotnet restore
+```
+
+### Step 3 - Configure the application
+
+Edit `octo-fiesta/appsettings.json`:
+
+```json
+{
+  "Subsonic": {
+    "Url": "http://your-navidrome-server:4533",
+    "MusicService": "Qobuz"
+  },
+  "Library": {
+    "DownloadPath": "./downloads"
+  },
+  "Qobuz": {
+    "UserAuthToken": "your-qobuz-token",
+    "UserId": "your-qobuz-user-id",
+    "Quality": "FLAC"
+  },
+  "Deezer": {
+    "Arl": "your-deezer-arl-token",
+    "ArlFallback": "",
+    "Quality": "FLAC"
+  }
+}
+```
+
+See the [Configuration](Configuration) page for detailed explanations of all settings.
+
+### Step 4 - Run the server
+
+```bash
+cd octo-fiesta
+dotnet run
+```
+
+The proxy will start on `http://localhost:5274` by default.
+
+### Step 5 - Configure your Subsonic client
+
+Point your Subsonic client to `http://localhost:5274` instead of your Navidrome server directly.
+
+### Running as a service (Linux)
+
+To run octo-fiesta as a systemd service:
+
+1. Create a service file `/etc/systemd/system/octo-fiesta.service`:
+
+```ini
+[Unit]
+Description=Octo-Fiesta Subsonic Proxy
+After=network.target
+
+[Service]
+Type=simple
+User=your-user
+WorkingDirectory=/path/to/octo-fiesta/octo-fiesta
+ExecStart=/usr/bin/dotnet run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+2. Enable and start the service:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable octo-fiesta
+sudo systemctl start octo-fiesta
+```
+
+3. Check status:
+
+```bash
+sudo systemctl status octo-fiesta
+```
+
+---
+
+## Verifying Installation
+
+When octo-fiesta starts successfully, you should see a startup validation message:
+
+```
+========================================
+       octo-fiesta starting up...       
+========================================
+
+  Music Service: SquidWTF
+  Subsonic URL: http://localhost:4533
+  Download Path: ./downloads
+  
+  SquidWTF Source: Qobuz
+  SquidWTF Quality: 27
+
+========================================
+       Startup validation complete      
+========================================
+```
+
+If there are configuration errors, they will be displayed with helpful messages.
+
+---
+
+## Next Steps
+
+- [Configuration](Configuration) - Detailed configuration options
+- [Compatible Clients](Compatible-Clients) - List of tested Subsonic clients
+- [Supported Music Providers](Supported-Music-Providers) - Provider-specific information

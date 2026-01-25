@@ -1,83 +1,34 @@
 # Welcome to octo-fiesta Wiki
 
-**octo-fiesta** is a Subsonic API proxy server that transparently integrates **Deezer** and **Qobuz** as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
+**octo-fiesta** is a Subsonic API proxy server that transparently integrates multiple music streaming providers (Deezer, Qobuz, SquidWTF) as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
 
-## 📚 Documentation
+---
 
-### Getting Started
-- **[Repository](https://github.com/V1ck3s/octo-fiesta)** - View the source code and releases
-- **[README](https://github.com/V1ck3s/octo-fiesta#readme)** - Installation and basic configuration
+## Quick Links
 
-### Configuration Guides
-- **[Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-(User-ID-&-Token))** - How to obtain your Qobuz credentials for octo-fiesta
+| Getting Started | Configuration | Reference |
+|-----------------|---------------|-----------|
+| [Installation](Installation) | [Configuration](Configuration) | [API Endpoints](API-Endpoints) |
+| [Compatible Clients](Compatible-Clients) | [Getting Deezer Credentials](Getting-Deezer-Credentials-(ARL-Token)) | [External ID Format](External-ID-Format) |
+| [Supported Music Providers](Supported-Music-Providers) | [Getting Qobuz Credentials](Getting-Qobuz-Credentials-(User-ID-&-Token)) | [Download Structure & Metadata](Download-Structure-and-Metadata) |
+| [Playlists](Playlists) | | [Development & Contributing](Development-and-Contributing) |
 
-## ✨ Key Features
+---
 
-- **🎵 Multi Music Service Support** - Works with both Deezer and Qobuz for now
-- **🔄 Transparent Proxy** - Acts as middleware between Subsonic clients and your Navidrome server
-- **⬇️ Automatic Downloads** - Songs are downloaded on-the-fly and cached for future use
-- **🎨 Full Metadata Embedding** - Complete ID3 tags and embedded cover art
-- **📁 Organized Library** - Clean `Artist/Album/Track` folder structure
-- **🎚️ Configurable Quality** - Choose from FLAC, Hi-Res 24-bit, or MP3 formats
+## Features
 
-## 🎧 Music Services
+- **Multi-Provider Architecture** - Pluggable music service system supporting Deezer, Qobuz, and SquidWTF
+- **Transparent Proxy** - Acts as middleware between Subsonic clients and your Navidrome server
+- **Seamless Integration** - Automatically searches and streams music from your configured provider
+- **Automatic Downloads** - Songs are downloaded on-the-fly and cached for future use
+- **External Playlist Support** - Search, discover, and download playlists with automatic M3U generation
+- **Hi-Res Audio Support** - Qobuz provider supports up to 24-bit/192kHz FLAC quality
+- **Full Metadata Embedding** - Downloaded files include complete ID3 tags and embedded cover art
+- **Organized Library** - Downloads saved in clean `Artist/Album/Track` folder structure
 
-### Deezer
-- **Quality Options:** FLAC, MP3_320, MP3_128
-- **Authentication:** ARL token from browser cookies
-- **Features:** Explicit content filtering
+---
 
-### Qobuz
-- **Quality Options:** FLAC, FLAC_24_HIGH, FLAC_24_LOW, FLAC_16, MP3_320
-- **Authentication:** User ID + User Auth Token from browser localStorage
-- **Features:** Hi-Res audio support (24-bit/192kHz)
-
-## 🚀 Quick Start
-
-### Docker (Recommended)
-
-```bash
-# Copy environment template
-cp .env.example .env
-
-# Edit .env with your settings
-nano .env
-
-# Start the container
-docker-compose up -d
-```
-
-The proxy will be available at `http://localhost:5274`.
-
-### Configuration Example
-
-```env
-# Choose your music service
-MUSIC_SERVICE=Qobuz  # or Deezer
-
-# Qobuz Configuration
-QOBUZ_USER_AUTH_TOKEN=your_token_here
-QOBUZ_USER_ID=your_user_id_here
-QOBUZ_QUALITY=FLAC
-
-# Or Deezer Configuration
-DEEZER_ARL=your_arl_token_here
-DEEZER_QUALITY=FLAC
-```
-
-## 📱 Compatible Clients
-
-### PC
-- [Aonsoku](https://github.com/victoralvesf/aonsoku)
-- [Feishin](https://github.com/jeffvli/feishin)
-- [Subplayer](https://github.com/peguerosdc/subplayer)
-- [Aurial](https://github.com/shrimpza/aurial)
-
-### Android
-- [Tempus](https://github.com/eddyizm/tempus)
-- [Substreamer](https://substreamerapp.com/)
-
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
@@ -87,11 +38,61 @@ DEEZER_QUALITY=FLAC
                                  │
                                  ▼
                         ┌─────────────────┐
-                        │  Deezer/Qobuz   │
-                        │      API        │
+                        │ Music Providers │
+                        │  - Deezer       │
+                        │  - Qobuz        │
+                        │  - SquidWTF     │
                         └─────────────────┘
 ```
 
-## 📝 License
+---
 
-GPL-3.0 - See [LICENSE](https://github.com/V1ck3s/octo-fiesta/blob/main/LICENSE) for details
+## Documentation
+
+### Getting Started
+
+- **[Installation](Installation)** - Docker and manual installation guides
+- **[Configuration](Configuration)** - All configuration options explained
+- **[Compatible Clients](Compatible-Clients)** - Tested Subsonic clients
+- **[Supported Music Providers](Supported-Music-Providers)** - Provider comparison and details
+
+### Credential Guides
+
+- **[Getting Deezer Credentials (ARL Token)](Getting-Deezer-Credentials-(ARL-Token))** - How to obtain your Deezer ARL
+- **[Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-(User-ID-&-Token))** - How to obtain your Qobuz credentials
+
+### Technical Reference
+
+- **[API Endpoints](API-Endpoints)** - Enhanced Subsonic API documentation
+- **[External ID Format](External-ID-Format)** - How external content IDs work
+- **[Download Structure & Metadata](Download-Structure-and-Metadata)** - File organization and embedded tags
+- **[Playlists](Playlists)** - How playlists work and their limitations
+
+### Development
+
+- **[Development & Contributing](Development-and-Contributing)** - Developer guide and contribution process
+
+---
+
+## Quick Start
+
+```bash
+# Clone and configure
+git clone https://github.com/V1ck3s/octo-fiesta.git
+cd octo-fiesta
+cp .env.example .env
+nano .env  # Edit with your settings
+
+# Start with Docker
+docker-compose up -d
+```
+
+The proxy will be available at `http://localhost:5274`. Point your Subsonic client to this URL.
+
+See [Installation](Installation) for detailed instructions.
+
+---
+
+## License
+
+GPL-3.0 - See [LICENSE](https://github.com/V1ck3s/octo-fiesta/blob/main/LICENSE) for details.

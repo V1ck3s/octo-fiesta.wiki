@@ -11,7 +11,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | Client | Platform | Notes |
 |--------|----------|-------|
 | [Aonsoku](https://github.com/victoralvesf/aonsoku) | Web | Excellent compatibility, recommended for testing |
-| [Feishin](https://github.com/jeffvli/feishin) | Windows, macOS, Linux | Full-featured desktop client |
+| [Feishin](https://github.com/jeffvli/feishin) | Windows, macOS, Linux | Use **Subsonic** protocol (not Navidrome) when adding the server |
 | [Supersonic](https://github.com/dweymouth/supersonic) | Windows, macOS, Linux | Modern Go-based client |
 | [Subplayer](https://github.com/peguerosdc/subplayer) | Web | Lightweight web player |
 | [Aurial](https://github.com/shrimpza/aurial) | Web | Simple web-based player |

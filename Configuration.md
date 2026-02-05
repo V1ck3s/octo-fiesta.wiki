@@ -102,6 +102,15 @@ SquidWTF is a third-party service that provides access to Qobuz and Tidal catalo
 |---------|--------------|-------------|---------|
 | `SquidWTF:Source` | `SQUIDWTF_SOURCE` | Backend to use: `Qobuz` or `Tidal` | `Qobuz` |
 | `SquidWTF:Quality` | `SQUIDWTF_QUALITY` | Preferred audio quality | *auto (highest available)* |
+| `SquidWTF:InstanceTimeoutSeconds` | `SQUIDWTF_INSTANCE_TIMEOUT` | Timeout in seconds before switching to next instance (Tidal only) | `5` |
+
+### Instance Failover (Tidal only)
+
+When using the Tidal backend, octo-fiesta automatically loads a list of available API instances from a remote source. If the current instance doesn't respond within the configured timeout, it automatically switches to the next available instance. This ensures high availability even when some instances are slow or unavailable.
+
+- The working instance is remembered for the lifetime of the application
+- If an instance becomes slow again, it will automatically switch to another one
+- Instance list is fetched at startup from the community-maintained registry
 
 ### SquidWTF Quality Options
 
@@ -183,7 +192,8 @@ DEEZER_QUALITY=FLAC
   },
   "SquidWTF": {
     "Source": "Qobuz",
-    "Quality": "27"
+    "Quality": "27",
+    "InstanceTimeoutSeconds": 5
   }
 }
 ```

@@ -118,17 +118,19 @@ When using the Tidal backend, octo-fiesta automatically loads a list of availabl
 
 | Value | Description |
 |-------|-------------|
-| `27` | FLAC 24-bit (Hi-Res) |
-| `7` | FLAC 16-bit (CD quality) |
-| `6` | MP3 320 kbps |
-| `5` | MP3 128 kbps |
+| `27` | FLAC 24-bit/192kHz |
+| `7` | FLAC 24-bit/96kHz |
+| `6` | FLAC 16-bit/44kHz |
+| `5` | MP3 320 kbps |
 
 **For Tidal backend:**
 
 | Value | Description |
 |-------|-------------|
-| `HI_RES_LOSSLESS` | Hi-Res lossless |
-| `LOSSLESS` | CD quality lossless |
+| `HI_RES_LOSSLESS` | FLAC 24-bit/192kHz |
+| `LOSSLESS` | FLAC 16-bit/44kHz |
+| `HIGH` | AAC 320 kbps |
+| `LOW` | AAC 96 kbps |
 
 ---
 

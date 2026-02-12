@@ -3,8 +3,10 @@
 This page documents all configuration options for octo-fiesta.
 
 Configuration can be done via:
-- **Environment variables** (recommended for Docker)
+- **`.env` file** used with the provided `docker-compose.yml` (recommended for Docker)
 - **`appsettings.json`** (for manual installation)
+
+> **Note**: The environment variable names documented on this page (e.g. `MUSIC_SERVICE`, `SUBSONIC_URL`) are meant to be used in a **`.env` file** alongside the provided `docker-compose.yml`. The compose file maps them to the format ASP.NET Core expects. If you set environment variables directly (e.g. in a custom `environment:` block or via `export`), you must use the `Section__Key` format instead (e.g. `Subsonic__MusicService`, `Subsonic__Url`). See [Environment Variable Naming](#environment-variable-naming) for details.
 
 ---
 
@@ -12,22 +14,22 @@ Configuration can be done via:
 
 ### Subsonic Server
 
-| Setting | Env Variable | Description | Default |
-|---------|--------------|-------------|---------|
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server | *required* |
 | `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, or `SquidWTF` | `SquidWTF` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available | `false` |
 
 ### Library
 
-| Setting | Env Variable | Description | Default |
-|---------|--------------|-------------|---------|
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
 | `Library:DownloadPath` | `DOWNLOAD_PATH` | Directory where downloaded songs are stored | *required* |
 
 ### External Playlists
 
-| Setting | Env Variable | Description | Default |
-|---------|--------------|-------------|---------|
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
 | `Subsonic:EnableExternalPlaylists` | `ENABLE_EXTERNAL_PLAYLISTS` | Enable/disable external playlist support | `true` |
 | `Subsonic:PlaylistsDirectory` | `PLAYLISTS_DIRECTORY` | Directory name where M3U playlist files are created | `playlists` |
 
@@ -46,8 +48,8 @@ See [Playlists](Playlists) for more details and known limitations.
 
 ## Deezer Settings
 
-| Setting | Env Variable | Description | Default |
-|---------|--------------|-------------|---------|
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
 | `Deezer:Arl` | `DEEZER_ARL` | Your Deezer ARL token | *required if using Deezer* |
 | `Deezer:ArlFallback` | `DEEZER_ARL_FALLBACK` | Backup ARL token if primary fails | *optional* |
 | `Deezer:Quality` | `DEEZER_QUALITY` | Preferred audio quality | *auto (highest available)* |
@@ -70,8 +72,8 @@ See the [Getting Deezer Credentials (ARL Token)](Getting-Deezer-Credentials-(ARL
 
 ## Qobuz Settings
 
-| Setting | Env Variable | Description | Default |
-|---------|--------------|-------------|---------|
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
 | `Qobuz:UserAuthToken` | `QOBUZ_USER_AUTH_TOKEN` | Your Qobuz User Auth Token | *required if using Qobuz* |
 | `Qobuz:UserId` | `QOBUZ_USER_ID` | Your Qobuz User ID | *required if using Qobuz* |
 | `Qobuz:Quality` | `QOBUZ_QUALITY` | Preferred audio quality | *auto (highest available)* |
@@ -98,8 +100,8 @@ See the [Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-
 
 SquidWTF is a third-party service that provides access to Qobuz and Tidal catalogs without requiring personal credentials. Perfect for trying out octo-fiesta without setting up provider accounts.
 
-| Setting | Env Variable | Description | Default |
-|---------|--------------|-------------|---------|
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
 | `SquidWTF:Source` | `SQUIDWTF_SOURCE` | Backend to use: `Qobuz` or `Tidal` | `Qobuz` |
 | `SquidWTF:Quality` | `SQUIDWTF_QUALITY` | Preferred audio quality | *auto (highest available)* |
 | `SquidWTF:InstanceTimeoutSeconds` | `SQUIDWTF_INSTANCE_TIMEOUT` | Timeout in seconds before switching to next instance (Tidal only) | `5` |
@@ -138,6 +140,8 @@ When using the Tidal backend, octo-fiesta automatically loads a list of availabl
 
 ### Docker with SquidWTF (easiest)
 
+`.env` file:
+
 ```env
 SUBSONIC_URL=http://navidrome:4533
 DOWNLOAD_PATH=./downloads
@@ -147,6 +151,8 @@ SQUIDWTF_QUALITY=27
 ```
 
 ### Docker with Qobuz
+
+`.env` file:
 
 ```env
 SUBSONIC_URL=http://navidrome:4533
@@ -158,6 +164,8 @@ QOBUZ_QUALITY=FLAC_24_HIGH
 ```
 
 ### Docker with Deezer
+
+`.env` file:
 
 ```env
 SUBSONIC_URL=http://navidrome:4533
@@ -204,15 +212,16 @@ DEEZER_QUALITY=FLAC
 
 ## Environment Variable Naming
 
-When using environment variables, the naming convention is:
-- Replace `:` with `__` (double underscore)
-- Use uppercase
+The variable names used on this page (`MUSIC_SERVICE`, `SUBSONIC_URL`, `DEEZER_ARL`, etc.) are **`.env` file variable names**. They are translated to the ASP.NET Core format by the provided `docker-compose.yml`.
 
-Examples:
-| appsettings.json | Environment Variable |
-|------------------|---------------------|
-| `Subsonic:Url` | `SUBSONIC_URL` or `Subsonic__Url` |
-| `Subsonic:MusicService` | `MUSIC_SERVICE` or `Subsonic__MusicService` |
-| `Library:DownloadPath` | `DOWNLOAD_PATH` or `Library__DownloadPath` |
+If you define environment variables **directly** (e.g. in a custom Docker Compose `environment:` block, via `export`, or in a systemd unit), you must use the `Section__Key` format:
 
-The short form (e.g., `MUSIC_SERVICE`) is mapped in `docker-compose.yml` for convenience.
+| `.env` name (via docker-compose) | Direct env var (`Section__Key` format) | appsettings.json path |
+|----------------------------------|----------------------------------------|-----------------------|
+| `SUBSONIC_URL` | `Subsonic__Url` | `Subsonic:Url` |
+| `MUSIC_SERVICE` | `Subsonic__MusicService` | `Subsonic:MusicService` |
+| `DOWNLOAD_PATH` | `Library__DownloadPath` | `Library:DownloadPath` |
+| `DEEZER_ARL` | `Deezer__Arl` | `Deezer:Arl` |
+| `SQUIDWTF_SOURCE` | `SquidWTF__Source` | `SquidWTF:Source` |
+
+The full mapping is defined in `docker-compose.yml`.

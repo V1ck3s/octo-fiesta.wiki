@@ -20,6 +20,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 
 | Client | Notes |
 |--------|-------|
+| [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on iOS) |
 | [Tempus](https://github.com/eddyizm/tempus) | Open-source Android client |
 | [Substreamer](https://substreamerapp.com/) | Feature-rich Android app |
 
@@ -27,6 +28,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 
 | Client | Notes |
 |--------|-------|
+| [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on Android) |
 | [Narjo](https://www.reddit.com/r/NarjoApp/) | Community-driven iOS client |
 | [BeatsX](https://apps.apple.com/app/beatsx-a-subsonic-client/id6740871790) | Modern iOS Subsonic client |
 

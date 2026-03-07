@@ -19,6 +19,46 @@ Configuration can be done via:
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server | *required* |
 | `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, or `SquidWTF` | `SquidWTF` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available | `false` |
+| `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
+
+### Folder Template
+
+The `FOLDER_TEMPLATE` setting controls how downloaded files are organized on disk. The template uses placeholders that are replaced with actual metadata from each track.
+
+**Available placeholders:**
+
+| Placeholder | Description | Example | Fallback |
+|-------------|-------------|---------|----------|
+| `{artist}` | Album artist (or track artist if no album artist) | `Radiohead` | — |
+| `{album}` | Album name | `OK Computer` | — |
+| `{title}` | Track title | `Karma Police` | — |
+| `{track}` | Track number, zero-padded | `06` | *(empty string)* |
+| `{disc}` | Disc number | `1` | `Unknown` |
+| `{year}` | Release year | `1997` | `Unknown` |
+| `{genre}` | Music genre | `Alternative` | `Unknown` |
+| `{quality}` | Downloaded quality (e.g. `FLAC`, `MP3_320`) | `MP3_128` | `Unknown` |
+
+**Rules:**
+- Slashes (`/`) separate folder levels
+- The last segment becomes the file name (the extension is added automatically)
+- Each segment is sanitized for filesystem compatibility
+- If `{track}` is empty (no track number), leftover ` - ` separators are cleaned up automatically
+
+**Examples:**
+
+```env
+# Default (same as before this feature existed)
+FOLDER_TEMPLATE={artist}/{album}/{track} - {title}
+# → Radiohead/OK Computer/06 - Karma Police.mp3
+
+# With year and quality in album folder
+FOLDER_TEMPLATE={artist}/[{year}] {album} ({quality})/{track} - {title}
+# → Radiohead/[1997] OK Computer (MP3_128)/06 - Karma Police.mp3
+
+# Genre-based with disc number
+FOLDER_TEMPLATE={genre}/{artist} - {year} - {album}/{disc}-{track} - {title}
+# → Alternative/Radiohead - 1997 - OK Computer/1-06 - Karma Police.mp3
+```
 
 ### Library
 
@@ -184,6 +224,7 @@ DEEZER_QUALITY=FLAC
     "Url": "http://your-navidrome-server:4533",
     "MusicService": "Qobuz",
     "AutoUpgradeQuality": false,
+    "FolderTemplate": "{artist}/{album}/{track} - {title}",
     "EnableExternalPlaylists": true,
     "PlaylistsDirectory": "playlists"
   },
@@ -223,5 +264,6 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `DOWNLOAD_PATH` | `Library__DownloadPath` | `Library:DownloadPath` |
 | `DEEZER_ARL` | `Deezer__Arl` | `Deezer:Arl` |
 | `SQUIDWTF_SOURCE` | `SquidWTF__Source` | `SquidWTF:Source` |
+| `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |
 
 The full mapping is defined in `docker-compose.yml`.

@@ -24,7 +24,7 @@
 - **External Playlist Support** - Search, discover, and download playlists with automatic M3U generation
 - **Hi-Res Audio Support** - Qobuz provider supports up to 24-bit/192kHz FLAC quality
 - **Full Metadata Embedding** - Downloaded files include complete ID3 tags and embedded cover art
-- **Organized Library** - Downloads saved in clean `Artist/Album/Track` folder structure
+- **Organized Library** - Configurable folder template with placeholders (`{artist}`, `{album}`, `{year}`, `{quality}`, etc.)
 
 ---
 

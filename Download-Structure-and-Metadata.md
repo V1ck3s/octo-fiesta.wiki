@@ -6,26 +6,40 @@ This page documents how octo-fiesta organizes downloaded music and what metadata
 
 ## Folder Structure
 
-Downloaded music is organized in a clean `Artist/Album/Track` hierarchy:
+Downloaded music is organized using a configurable folder template. The default template produces a clean `Artist/Album/Track` hierarchy:
 
 ```
 downloads/
 ├── Artist Name/
-│   ├── Album Title (Year)/
+│   ├── Album Title/
 │   │   ├── 01 - Track One.flac
 │   │   ├── 02 - Track Two.flac
-│   │   ├── 03 - Track Three.flac
 │   │   └── ...
-│   └── Another Album (Year)/
-│       ├── 01 - First Song.flac
-│       └── ...
-├── Another Artist/
-│   └── Their Album (Year)/
+│   └── Another Album/
 │       └── ...
 └── playlists/
     ├── My Favorite Songs.m3u
-    ├── Chill Vibes.m3u
     └── ...
+```
+
+### Custom Templates
+
+You can customize the folder structure using the `FOLDER_TEMPLATE` setting. See [Configuration - Folder Template](Configuration#folder-template) for all available placeholders and examples.
+
+A few examples:
+
+```env
+# Default
+FOLDER_TEMPLATE={artist}/{album}/{track} - {title}
+# → Radiohead/OK Computer/06 - Karma Police.mp3
+
+# With year and quality
+FOLDER_TEMPLATE={artist}/[{year}] {album} ({quality})/{track} - {title}
+# → Radiohead/[1997] OK Computer (MP3_128)/06 - Karma Police.mp3
+
+# Genre-based
+FOLDER_TEMPLATE={genre}/{artist} - {year} - {album}/{disc}-{track} - {title}
+# → Alternative/Radiohead - 1997 - OK Computer/1-06 - Karma Police.mp3
 ```
 
 ---
@@ -34,7 +48,7 @@ downloads/
 
 ### Tracks
 
-Track files are named with the pattern:
+With the default template, track files are named:
 
 ```
 {track_number} - {title}.{extension}
@@ -45,9 +59,7 @@ Examples:
 - `02 - Sad but True.mp3`
 - `10 - The Unforgiven.flac`
 
-**Track number formatting:**
-- Single disc albums: `01`, `02`, ... `10`, `11`
-- Multi-disc albums: `1-01`, `1-02`, ... `2-01`, `2-02`
+The file name is determined by the last segment of the folder template. With a custom template, the naming follows whatever pattern you define.
 
 ### Special Characters
 

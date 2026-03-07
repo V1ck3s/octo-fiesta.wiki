@@ -41,6 +41,9 @@ MUSIC_SERVICE=SquidWTF
 ENABLE_EXTERNAL_PLAYLISTS=true  # Enable/disable playlist support (default: true)
 PLAYLISTS_DIRECTORY=playlists    # Directory name for M3U files (default: playlists)
 
+# === Folder Template (optional) ===
+# FOLDER_TEMPLATE={artist}/[{year}] {album} ({quality})/{track} - {title}
+
 # === SquidWTF Configuration (no credentials needed!) ===
 SQUIDWTF_SOURCE=Qobuz         # Backend: Qobuz or Tidal (default: Qobuz)
 SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS

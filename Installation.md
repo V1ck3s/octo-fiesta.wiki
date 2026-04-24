@@ -47,6 +47,11 @@ PLAYLISTS_DIRECTORY=playlists    # Directory name for M3U files (default: playli
 # === SquidWTF Configuration (no credentials needed!) ===
 SQUIDWTF_SOURCE=Qobuz         # Backend: Qobuz or Tidal (default: Qobuz)
 SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS
+# Optional — force a specific Tidal API instance (self-hosted hifi-api).
+# When set, the remote instance registry is NOT fetched.
+# SQUIDWTF_INSTANCE=https://hifi-api.mydomain.com
+# Optional — override the URL of the remote instances.json registry.
+# SQUIDWTF_INSTANCES_URL=https://monochrome.tf/instances.json
 
 # === Qobuz Configuration (if using Qobuz) ===
 QOBUZ_USER_AUTH_TOKEN=your-qobuz-token

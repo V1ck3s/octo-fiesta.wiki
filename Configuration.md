@@ -145,6 +145,8 @@ SquidWTF is a third-party service that provides access to Qobuz and Tidal catalo
 | `SquidWTF:Source` | `SQUIDWTF_SOURCE` | Backend to use: `Qobuz` or `Tidal` | `Qobuz` |
 | `SquidWTF:Quality` | `SQUIDWTF_QUALITY` | Preferred audio quality | *auto (highest available)* |
 | `SquidWTF:InstanceTimeoutSeconds` | `SQUIDWTF_INSTANCE_TIMEOUT` | Timeout in seconds before switching to next instance (Tidal only) | `5` |
+| `SquidWTF:Instances` | `SQUIDWTF_INSTANCE` | Force a specific Tidal API instance URL (e.g. a self-hosted hifi-api). Disables the remote instances list | *unset* |
+| `SquidWTF:InstancesUrl` | `SQUIDWTF_INSTANCES_URL` | Override URL of the remote `instances.json` registry (ignored if a custom instance is set) | `https://monochrome.tf/instances.json` |
 
 ### Instance Failover (Tidal only)
 
@@ -153,6 +155,39 @@ When using the Tidal backend, octo-fiesta automatically loads a list of availabl
 - The working instance is remembered for the lifetime of the application
 - If an instance becomes slow again, it will automatically switch to another one
 - Instance list is fetched at startup from the community-maintained registry
+
+#### Using a self-hosted or custom hifi-api instance
+
+If you run your own hifi-api instance (or want to pin a specific one), set `SQUIDWTF_INSTANCE` to its URL. This disables the remote registry lookup entirely — only the URL(s) you provide are used.
+
+```env
+# .env — single self-hosted instance
+SQUIDWTF_SOURCE=Tidal
+SQUIDWTF_INSTANCE=https://hifi-api.mydomain.com
+```
+
+For **multiple custom instances** (primary + backups for failover), use the direct ASP.NET Core format instead of `.env` aliases:
+
+```yaml
+# docker-compose.yml override
+environment:
+  - SquidWTF__Instances__0=https://hifi-api.mydomain.com
+  - SquidWTF__Instances__1=https://hifi-api.backup.com
+```
+
+Or in `appsettings.json`:
+
+```json
+"SquidWTF": {
+  "Source": "Tidal",
+  "Instances": [
+    "https://hifi-api.mydomain.com",
+    "https://hifi-api.backup.com"
+  ]
+}
+```
+
+If you want to keep using a community registry but the default one is down, override just the registry URL with `SQUIDWTF_INSTANCES_URL`.
 
 ### SquidWTF Quality Options
 
@@ -244,7 +279,9 @@ DEEZER_QUALITY=FLAC
   "SquidWTF": {
     "Source": "Qobuz",
     "Quality": "27",
-    "InstanceTimeoutSeconds": 5
+    "InstanceTimeoutSeconds": 5,
+    "Instances": null,
+    "InstancesUrl": null
   }
 }
 ```
@@ -264,6 +301,8 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `DOWNLOAD_PATH` | `Library__DownloadPath` | `Library:DownloadPath` |
 | `DEEZER_ARL` | `Deezer__Arl` | `Deezer:Arl` |
 | `SQUIDWTF_SOURCE` | `SquidWTF__Source` | `SquidWTF:Source` |
+| `SQUIDWTF_INSTANCE` | `SquidWTF__Instances__0` | `SquidWTF:Instances[0]` |
+| `SQUIDWTF_INSTANCES_URL` | `SquidWTF__InstancesUrl` | `SquidWTF:InstancesUrl` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |
 
 The full mapping is defined in `docker-compose.yml`.

@@ -51,7 +51,9 @@ SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS
 # When set, the remote instance registry is NOT fetched.
 # SQUIDWTF_INSTANCE=https://hifi-api.mydomain.com
 # Optional — override the URL of the remote instances.json registry.
-# SQUIDWTF_INSTANCES_URL=https://monochrome.tf/instances.json
+# SQUIDWTF_INSTANCES_URL=https://tidal-uptime.geeked.wtf/
+# Optional — override the base URL of the Qobuz backend (self-hosted qobuz-dl).
+# SQUIDWTF_QOBUZ_BASE_URL=https://qobuz.mydomain.com
 
 # === Qobuz Configuration (if using Qobuz) ===
 QOBUZ_USER_AUTH_TOKEN=your-qobuz-token

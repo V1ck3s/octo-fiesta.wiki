@@ -8,33 +8,34 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 
 | Provider | Credentials Required | Max Quality | Hi-Res Support | Playlist Support |
 |----------|---------------------|-------------|----------------|------------------|
-| [SquidWTF](#squidwtf) | No | FLAC 24-bit | Yes | No |
+| [SquidWTF](#squidwtf) | No | FLAC 24-bit | Yes | Tidal backend only |
 | [Qobuz](#qobuz) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Deezer](#deezer) | Yes | FLAC 16-bit | No | Yes |
+| [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
 
 ---
 
 ## SquidWTF
 
-[SquidWTF](https://squid.wtf/) is a third-party service that provides access to Qobuz and Tidal catalogs without requiring personal credentials.
+[SquidWTF](https://squid.wtf/) is a third-party service that provides access to Qobuz, Tidal, and Amazon Music catalogs without requiring personal credentials.
 
 ### Advantages
 
 - **No credentials needed** - Perfect for trying out octo-fiesta
-- **Access to two backends** - Choose between Qobuz or Tidal catalogs
-- **Hi-Res support** - Up to 24-bit quality with Qobuz backend
+- **Access to three backends** - Choose between Qobuz, Tidal, or Amazon Music catalogs
+- **Hi-Res support** - Up to 24-bit quality with the Qobuz and Amazon Music backends
 
 ### Limitations
 
 - **Third-party dependency** - Relies on an external service
-- **No playlist support with Qobuz backend** - SquidWTF API does not support playlist search when using Qobuz as source (Tidal backend supports playlists)
-- **No personal library** - Cannot access your personal Qobuz/Tidal favorites
+- **Playlists on Tidal only** - SquidWTF supports playlist search only with the Tidal backend. The Qobuz and Amazon Music backends do not
+- **No personal library** - Cannot access your personal Qobuz/Tidal/Amazon favorites
 
 ### Configuration
 
 ```env
 MUSIC_SERVICE=SquidWTF
-SQUIDWTF_SOURCE=Qobuz  # or Tidal
+SQUIDWTF_SOURCE=Qobuz  # or Tidal, or AmazonMusic
 SQUIDWTF_QUALITY=27    # See quality options below
 ```
 
@@ -55,6 +56,27 @@ SQUIDWTF_QUALITY=27    # See quality options below
 |-------|--------|-------------|
 | `HI_RES_LOSSLESS` | FLAC | Hi-Res lossless |
 | `LOSSLESS` | FLAC | CD quality lossless |
+| `HIGH` | AAC | 320 kbps |
+| `LOW` | AAC | 96 kbps |
+
+**Amazon Music backend:**
+
+| Value | Format | Description |
+|-------|--------|-------------|
+| `FLAC_24` | FLAC | Ultra HD, 24-bit (aliases: `ULTRAHD`, `BEST`) |
+| `FLAC_16` | FLAC | HD, 16-bit (alias: `HD`) |
+| `AAC` | AAC | 256 kbps (aliases: `AAC_256`, `HIGH`) |
+| `OPUS` | Opus | Opus |
+| `ATMOS` | Atmos | Dolby Atmos |
+
+### Amazon Music backend
+
+The Amazon Music backend streams through `amz.squid.wtf`. A few specifics set it apart from the Qobuz and Tidal backends.
+
+- **Automatic captcha** - The service is protected by a proof-of-work captcha. octo-fiesta solves it automatically, so no manual step is needed.
+- **Regional catalog** - The catalog depends on a country setting. Supported values are `US` (default), `DE` (Germany), and `AU` (Australia). See [Configuration](Configuration#squidwtf-settings).
+- **DRM decryption** - Amazon delivers CENC-encrypted CMAF streams. octo-fiesta decrypts them in pure .NET, with no external binary such as ffmpeg required.
+- **File container** - Downloads keep the MP4 container and are saved as `.m4a` regardless of the inner codec (FLAC, Opus, AAC). The container is preserved after decryption, with no remux step.
 
 ---
 
@@ -150,6 +172,48 @@ DEEZER_ARL_FALLBACK=backup_token
 This is useful for:
 - Ensuring uninterrupted service during token refresh
 - Using multiple Deezer accounts
+
+---
+
+## Yandex Music
+
+[Yandex Music](https://music.yandex.com/) is a streaming service with a large catalog, strong in Russian and Eastern European music.
+
+### Advantages
+
+- **Large catalog** - Extensive library, especially for Russian and Eastern European music
+- **Lossless audio** - CD-quality FLAC (16-bit/44.1kHz)
+- **Playlist support** - Search and download Yandex playlists
+- **Localized metadata** - Track, album, and playlist titles can be returned in a chosen language
+
+### Limitations
+
+- **Credentials required** - Needs a Yandex OAuth token
+- **No Hi-Res** - Maximum quality is CD-quality FLAC (16-bit/44.1kHz)
+- **Regional availability** - Some content is region-restricted
+
+### Configuration
+
+```env
+MUSIC_SERVICE=Yandex
+YANDEX_OAUTH_TOKEN=your_token_here
+YANDEX_QUALITY=FLAC
+```
+
+### Quality Options
+
+| Value | Format | Description |
+|-------|--------|-------------|
+| `FLAC` | FLAC | CD quality, 16-bit/44.1kHz (default) |
+| `MP3_320` | MP3 | 320 kbps |
+| `AAC_256` | AAC | 256 kbps |
+| `AAC_192` | AAC | 192 kbps |
+| `MP3_192` | MP3 | 192 kbps |
+| `AAC_64` | AAC | 64 kbps |
+
+### Getting Credentials
+
+See [Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token)) for detailed instructions.
 
 ---
 

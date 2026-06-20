@@ -17,7 +17,7 @@ Configuration can be done via:
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server | *required* |
-| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, or `SquidWTF` | `SquidWTF` |
+| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `SquidWTF`, or `Yandex` | `SquidWTF` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available | `false` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 
@@ -75,7 +75,7 @@ FOLDER_TEMPLATE={genre}/{artist} - {year} - {album}/{disc}-{track} - {title}
 
 **How external playlists work:**
 
-1. Search for playlists from Deezer or Qobuz using the global search in your Subsonic client
+1. Search for playlists from Deezer, Qobuz, or Yandex using the global search in your Subsonic client
 2. When you "star" (favorite) a playlist, octo-fiesta automatically downloads all tracks
 3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
 4. Individual tracks are added to the M3U as they are played or downloaded
@@ -138,16 +138,39 @@ See the [Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-
 
 ## SquidWTF Settings
 
-SquidWTF is a third-party service that provides access to Qobuz and Tidal catalogs without requiring personal credentials. Perfect for trying out octo-fiesta without setting up provider accounts.
+SquidWTF is a third-party service that provides access to Qobuz, Tidal, and Amazon Music catalogs without requiring personal credentials. Perfect for trying out octo-fiesta without setting up provider accounts.
 
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
-| `SquidWTF:Source` | `SQUIDWTF_SOURCE` | Backend to use: `Qobuz` or `Tidal` | `Qobuz` |
+| `SquidWTF:Source` | `SQUIDWTF_SOURCE` | Backend to use: `Qobuz`, `Tidal`, or `AmazonMusic` | `Qobuz` |
 | `SquidWTF:Quality` | `SQUIDWTF_QUALITY` | Preferred audio quality | *auto (highest available)* |
+| `SquidWTF:Country` | *(no `.env` alias)* | Regional catalog for the Amazon Music backend: `US`, `DE`, or `AU`. Set via `SquidWTF__Country` or `appsettings.json` (Amazon Music only) | `US` |
 | `SquidWTF:InstanceTimeoutSeconds` | `SQUIDWTF_INSTANCE_TIMEOUT` | Timeout in seconds before switching to next instance (Tidal only) | `5` |
 | `SquidWTF:Instances` | `SQUIDWTF_INSTANCE` | Force a specific Tidal API instance URL (e.g. a self-hosted hifi-api). Disables the remote instances list | *unset* |
 | `SquidWTF:InstancesUrl` | `SQUIDWTF_INSTANCES_URL` | Override URL of the remote `instances.json` registry (ignored if a custom instance is set) | `https://tidal-uptime.geeked.wtf/` |
 | `SquidWTF:QobuzBaseUrl` | `SQUIDWTF_QOBUZ_BASE_URL` | Override base URL of the Qobuz backend (e.g. a self-hosted qobuz-dl instance). Useful when the public instance is rate-limited or CAPTCHA-walled (Qobuz only) | `https://qobuz.squid.wtf` |
+
+### Amazon Music backend
+
+Set `SQUIDWTF_SOURCE=AmazonMusic` to stream through `amz.squid.wtf`. No credentials are needed. The service is protected by a proof-of-work captcha that octo-fiesta solves automatically.
+
+The catalog is regional. Choose it with `SquidWTF:Country` (`US`, `DE`, or `AU`). This setting has no `.env` alias in the default `docker-compose.yml`, so set it through a direct environment variable or `appsettings.json`.
+
+```yaml
+# docker-compose.yml override
+environment:
+  - SquidWTF__Source=AmazonMusic
+  - SquidWTF__Country=DE
+```
+
+```json
+"SquidWTF": {
+  "Source": "AmazonMusic",
+  "Country": "DE"
+}
+```
+
+Amazon delivers CENC-encrypted CMAF streams. octo-fiesta decrypts them in pure .NET, so no external binary such as ffmpeg is required. Downloads keep the MP4 container and are saved as `.m4a` regardless of the inner codec.
 
 ### Instance Failover (Tidal only)
 
@@ -210,6 +233,42 @@ If you want to keep using a community registry but the default one is down, over
 | `HIGH` | AAC 320 kbps |
 | `LOW` | AAC 96 kbps |
 
+**For Amazon Music backend:**
+
+| Value | Description |
+|-------|-------------|
+| `FLAC_24` | Ultra HD FLAC 24-bit (aliases: `ULTRAHD`, `BEST`) |
+| `FLAC_16` | HD FLAC 16-bit (alias: `HD`) |
+| `AAC` | AAC 256 kbps (aliases: `AAC_256`, `HIGH`) |
+| `OPUS` | Opus |
+| `ATMOS` | Dolby Atmos |
+
+---
+
+## Yandex Music Settings
+
+Yandex Music requires an OAuth token. See [Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token)) for how to obtain it.
+
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
+| `Yandex:OAuthToken` | `YANDEX_OAUTH_TOKEN` | OAuth token for API access (required) | *required* |
+| `Yandex:Quality` | `YANDEX_QUALITY` | Preferred audio quality | `FLAC` |
+| `Yandex:Language` | `YANDEX_LANGUAGE` | Language for API responses. Some titles and curated playlists are translated. Available: `en`, `uz`, `uk`, `us`, `ru`, `kk`, `hy` | `ru` |
+| `Yandex:IncludeUnavailable` | `YANDEX_INCLUDE_UNAVAILABLE_TRACKS` | Include tracks marked unavailable in search results, albums, and playlists | `false` |
+
+### Yandex Quality Options
+
+| Value | Description |
+|-------|-------------|
+| `FLAC` | FLAC 16-bit/44.1kHz (default) |
+| `MP3_320` | MP3 320 kbps |
+| `AAC_256` | AAC 256 kbps |
+| `AAC_192` | AAC 192 kbps |
+| `MP3_192` | MP3 192 kbps |
+| `AAC_64` | AAC 64 kbps |
+
+If not specified or unavailable, the highest available quality is used.
+
 ---
 
 ## Configuration Examples
@@ -252,6 +311,39 @@ DEEZER_ARL_FALLBACK=optional_backup_token
 DEEZER_QUALITY=FLAC
 ```
 
+### Docker with SquidWTF (Amazon Music backend)
+
+The country has no `.env` alias, so set it as a direct environment variable.
+
+`.env` file:
+
+```env
+SUBSONIC_URL=http://navidrome:4533
+DOWNLOAD_PATH=./downloads
+MUSIC_SERVICE=SquidWTF
+SQUIDWTF_SOURCE=AmazonMusic
+SQUIDWTF_QUALITY=FLAC_24
+```
+
+`docker-compose.yml` override for the country:
+
+```yaml
+environment:
+  - SquidWTF__Country=US
+```
+
+### Docker with Yandex Music
+
+`.env` file:
+
+```env
+SUBSONIC_URL=http://navidrome:4533
+DOWNLOAD_PATH=./downloads
+MUSIC_SERVICE=Yandex
+YANDEX_OAUTH_TOKEN=your_token_here
+YANDEX_QUALITY=FLAC
+```
+
 ### appsettings.json (full example)
 
 ```json
@@ -280,9 +372,16 @@ DEEZER_QUALITY=FLAC
   "SquidWTF": {
     "Source": "Qobuz",
     "Quality": "27",
+    "Country": "US",
     "InstanceTimeoutSeconds": 5,
     "Instances": null,
     "InstancesUrl": null
+  },
+  "Yandex": {
+    "OAuthToken": "your-yandex-oauth-token",
+    "Quality": "FLAC",
+    "Language": "ru",
+    "IncludeUnavailable": false
   }
 }
 ```
@@ -304,6 +403,9 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `SQUIDWTF_SOURCE` | `SquidWTF__Source` | `SquidWTF:Source` |
 | `SQUIDWTF_INSTANCE` | `SquidWTF__Instances__0` | `SquidWTF:Instances[0]` |
 | `SQUIDWTF_INSTANCES_URL` | `SquidWTF__InstancesUrl` | `SquidWTF:InstancesUrl` |
+| *(no alias)* | `SquidWTF__Country` | `SquidWTF:Country` |
+| `YANDEX_OAUTH_TOKEN` | `Yandex__OAuthToken` | `Yandex:OAuthToken` |
+| `YANDEX_LANGUAGE` | `Yandex__Language` | `Yandex:Language` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |
 
 The full mapping is defined in `docker-compose.yml`.

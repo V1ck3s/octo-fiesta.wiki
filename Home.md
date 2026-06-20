@@ -1,6 +1,6 @@
 # Welcome to octo-fiesta Wiki
 
-**octo-fiesta** is a Subsonic API proxy server that transparently integrates multiple music streaming providers (Deezer, Qobuz, SquidWTF) as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
+**octo-fiesta** is a Subsonic API proxy server that transparently integrates multiple music streaming providers (Deezer, Qobuz, SquidWTF, Yandex Music) as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
 
 ---
 
@@ -11,18 +11,18 @@
 | [Installation](Installation) | [Configuration](Configuration) | [API Endpoints](API-Endpoints) |
 | [Compatible Clients](Compatible-Clients) | [Getting Deezer Credentials](Getting-Deezer-Credentials-(ARL-Token)) | [External ID Format](External-ID-Format) |
 | [Supported Music Providers](Supported-Music-Providers) | [Getting Qobuz Credentials](Getting-Qobuz-Credentials-(User-ID-&-Token)) | [Download Structure & Metadata](Download-Structure-and-Metadata) |
-| [Playlists](Playlists) | | [Development & Contributing](Development-and-Contributing) |
+| [Playlists](Playlists) | [Getting Yandex Credentials](Getting-Yandex-Credentials-(OAuth-Token)) | [Development & Contributing](Development-and-Contributing) |
 
 ---
 
 ## Features
 
-- **Multi-Provider Architecture** - Pluggable music service system supporting Deezer, Qobuz, and SquidWTF
+- **Multi-Provider Architecture** - Pluggable music service system supporting Deezer, Qobuz, SquidWTF, and Yandex Music
 - **Transparent Proxy** - Acts as middleware between Subsonic clients and your Navidrome server
 - **Seamless Integration** - Automatically searches and streams music from your configured provider
 - **Automatic Downloads** - Songs are downloaded on-the-fly and cached for future use
 - **External Playlist Support** - Search, discover, and download playlists with automatic M3U generation
-- **Hi-Res Audio Support** - Qobuz provider supports up to 24-bit/192kHz FLAC quality
+- **Hi-Res Audio Support** - Qobuz supports up to 24-bit/192kHz FLAC, and the SquidWTF Amazon Music backend up to 24-bit FLAC
 - **Full Metadata Embedding** - Downloaded files include complete ID3 tags and embedded cover art
 - **Organized Library** - Configurable folder template with placeholders (`{artist}`, `{album}`, `{year}`, `{quality}`, etc.)
 
@@ -37,12 +37,14 @@
 └─────────────────┘     └────────┬─────────┘     └─────────────────┘
                                  │
                                  ▼
-                        ┌─────────────────┐
-                        │ Music Providers │
-                        │  - Deezer       │
-                        │  - Qobuz        │
-                        │  - SquidWTF     │
-                        └─────────────────┘
+                        ┌──────────────────────────────┐
+                        │ Music Providers              │
+                        │  - Deezer                    │
+                        │  - Qobuz                     │
+                        │  - SquidWTF (Qobuz / Tidal / │
+                        │    Amazon Music backends)    │
+                        │  - Yandex Music              │
+                        └──────────────────────────────┘
 ```
 
 ---
@@ -60,6 +62,9 @@
 
 - **[Getting Deezer Credentials (ARL Token)](Getting-Deezer-Credentials-(ARL-Token))** - How to obtain your Deezer ARL
 - **[Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-(User-ID-&-Token))** - How to obtain your Qobuz credentials
+- **[Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token))** - How to obtain your Yandex OAuth token
+
+SquidWTF requires no credentials.
 
 ### Technical Reference
 

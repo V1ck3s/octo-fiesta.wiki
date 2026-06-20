@@ -66,7 +66,9 @@ octo-fiesta/
 │   │   ├── SubsonicSettings.cs
 │   │   ├── DeezerSettings.cs
 │   │   ├── QobuzSettings.cs
-│   │   └── SquidWTFSettings.cs
+│   │   ├── SquidWTFSettings.cs
+│   │   ├── YandexSettings.cs
+│   │   └── LyricsSettings.cs
 │   ├── Download/                          # Download-related models
 │   │   ├── DownloadInfo.cs
 │   │   └── DownloadStatus.cs
@@ -74,7 +76,8 @@ octo-fiesta/
 │   │   └── SearchResult.cs
 │   ├── SquidWTF/                          # SquidWTF API response models
 │   │   ├── QobuzApiResponses.cs
-│   │   └── TidalApiResponses.cs
+│   │   ├── TidalApiResponses.cs
+│   │   └── AmazonMusicApiResponses.cs
 │   └── Subsonic/
 │       ├── ExternalPlaylist.cs
 │       └── ScanStatus.cs
@@ -82,9 +85,12 @@ octo-fiesta/
 │   ├── Common/                            # Shared services
 │   │   ├── BaseDownloadService.cs         # Template method base class
 │   │   ├── CacheCleanupService.cs         # Cache management
+│   │   ├── CmafCencDecryptor.cs           # Pure .NET CENC/CMAF decryption (Amazon Music)
+│   │   ├── Mp4DurationPatcher.cs          # MP4 duration fixups
 │   │   ├── PathHelper.cs                  # Path utilities
 │   │   ├── PlaylistIdHelper.cs            # ID parsing
 │   │   ├── QualityHelper.cs               # Quality utilities
+│   │   ├── StringNormalizer.cs            # Title normalization for matching
 │   │   ├── Result.cs                      # Result<T> pattern
 │   │   └── Error.cs                       # Error types
 │   ├── Deezer/                            # Deezer provider
@@ -96,10 +102,16 @@ octo-fiesta/
 │   │   ├── QobuzMetadataService.cs
 │   │   ├── QobuzBundleService.cs
 │   │   └── QobuzStartupValidator.cs
-│   ├── SquidWTF/                          # SquidWTF provider
+│   ├── SquidWTF/                          # SquidWTF provider (Qobuz/Tidal/Amazon Music)
 │   │   ├── SquidWTFDownloadService.cs
 │   │   ├── SquidWTFMetadataService.cs
+│   │   ├── SquidWTFCaptchaSolver.cs       # Amazon Music proof-of-work captcha
 │   │   └── SquidWTFStartupValidator.cs
+│   ├── Yandex/                            # Yandex Music provider
+│   │   ├── YandexDownloadService.cs
+│   │   ├── YandexMetadataService.cs
+│   │   └── YandexStartupValidator.cs
+│   ├── Lyrics/                            # Synced lyrics (LRCLIB)
 │   ├── Local/                             # Local library
 │   │   ├── ILocalLibraryService.cs
 │   │   └── LocalLibraryService.cs

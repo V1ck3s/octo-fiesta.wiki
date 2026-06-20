@@ -15,7 +15,7 @@ ext-{provider}-{type}-{id}
 | Component | Description | Values |
 |-----------|-------------|--------|
 | `ext` | Prefix indicating external content | Always `ext` |
-| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `squidwtf` |
+| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `squidwtf`, `yandex` |
 | `{type}` | Content type | `song`, `album`, `artist`, `playlist` |
 | `{id}` | Provider-specific ID | Numeric or alphanumeric |
 
@@ -30,6 +30,7 @@ ext-{provider}-{type}-{id}
 | Deezer | `ext-deezer-song-123456789` |
 | Qobuz | `ext-qobuz-song-54091881` |
 | SquidWTF | `ext-squidwtf-song-54091881` |
+| Yandex | `ext-yandex-song-12345678` |
 
 ### Albums
 
@@ -38,6 +39,8 @@ ext-{provider}-{type}-{id}
 | Deezer | `ext-deezer-album-789012` |
 | Qobuz | `ext-qobuz-album-abc123xyz` |
 | SquidWTF | `ext-squidwtf-album-456789` |
+| SquidWTF (Amazon Music) | `ext-squidwtf-album-B0CXXXXXXX` |
+| Yandex | `ext-yandex-album-3456789` |
 
 ### Artists
 
@@ -46,6 +49,7 @@ ext-{provider}-{type}-{id}
 | Deezer | `ext-deezer-artist-259` |
 | Qobuz | `ext-qobuz-artist-123456` |
 | SquidWTF | `ext-squidwtf-artist-38324` |
+| Yandex | `ext-yandex-artist-789012` |
 
 ### Playlists
 
@@ -53,6 +57,7 @@ ext-{provider}-{type}-{id}
 |----------|------------|
 | Deezer | `ext-deezer-playlist-908622995` |
 | Qobuz | `ext-qobuz-playlist-456789` |
+| Yandex | `ext-yandex-playlist-1023456789` |
 
 ---
 
@@ -104,9 +109,19 @@ Each streaming provider uses different ID formats internally:
 
 ### SquidWTF
 
-SquidWTF uses the same ID format as its backend (Qobuz or Tidal):
+SquidWTF uses the same ID format as its backend:
 - **Qobuz backend:** Same as Qobuz IDs
 - **Tidal backend:** Numeric IDs
+- **Amazon Music backend:** Amazon ASINs (alphanumeric, e.g. `B0DJ8M9KX1`)
+
+All SquidWTF content, including Amazon Music, uses the `squidwtf` provider identifier in external IDs.
+
+### Yandex
+
+- **Songs:** Numeric (e.g., `12345678`)
+- **Albums:** Numeric (e.g., `3456789`)
+- **Artists:** Numeric (e.g., `789012`)
+- **Playlists:** Numeric (e.g., `1023456789`)
 
 ---
 

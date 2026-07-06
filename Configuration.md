@@ -20,6 +20,7 @@ Configuration can be done via:
 | `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `SquidWTF`, or `Yandex` | `SquidWTF` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available | `false` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
+| `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
 
 ### Folder Template
 
@@ -407,5 +408,6 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `YANDEX_OAUTH_TOKEN` | `Yandex__OAuthToken` | `Yandex:OAuthToken` |
 | `YANDEX_LANGUAGE` | `Yandex__Language` | `Yandex:Language` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |
+| `DISABLE_LIBRARY_SCAN` | `Subsonic__DisableLibraryScan` | `Subsonic:DisableLibraryScan` |
 
 The full mapping is defined in `docker-compose.yml`.

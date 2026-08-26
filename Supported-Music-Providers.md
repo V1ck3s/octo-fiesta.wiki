@@ -8,34 +8,31 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 
 | Provider | Credentials Required | Max Quality | Hi-Res Support | Playlist Support |
 |----------|---------------------|-------------|----------------|------------------|
-| [SquidWTF](#squidwtf) | No | FLAC 24-bit | Yes | Tidal backend only |
+| [Deezer](#deezer) (default) | Yes | FLAC 16-bit | No | Yes |
 | [Qobuz](#qobuz) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
-| [Deezer](#deezer) | Yes | FLAC 16-bit | No | Yes |
 | [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
+| [SquidWTF](#squidwtf) (deprecated) | No | FLAC 24-bit | Yes | Tidal backend only |
 
 ---
 
 ## SquidWTF
 
-[SquidWTF](https://squid.wtf/) is a third-party service that provides access to Qobuz, Tidal, and Amazon Music catalogs without requiring personal credentials.
+> **⚠️ Deprecated.** The upstream squid.wtf music services are down. `qobuz.squid.wtf` no longer resolves, and the public Tidal instances only serve search results and 30-second previews. The Amazon Music and Deemix backends have been removed from octo-fiesta. The provider is kept for users running a self-hosted Tidal instance and may be removed in a future release. Use [Deezer](#deezer) (the current default) or another provider instead.
 
-### Advantages
-
-- **No credentials needed** - Perfect for trying out octo-fiesta
-- **Access to three backends** - Choose between Qobuz, Tidal, or Amazon Music catalogs
-- **Hi-Res support** - Up to 24-bit quality with the Qobuz and Amazon Music backends
+[SquidWTF](https://squid.wtf/) is a third-party service that provided access to Qobuz and Tidal catalogs without requiring personal credentials.
 
 ### Limitations
 
+- **Upstream services down** - See the deprecation notice above
 - **Third-party dependency** - Relies on an external service
-- **Playlists on Tidal only** - SquidWTF supports playlist search only with the Tidal backend. The Qobuz and Amazon Music backends do not
-- **No personal library** - Cannot access your personal Qobuz/Tidal/Amazon favorites
+- **Playlists on Tidal only** - SquidWTF supports playlist search only with the Tidal backend
+- **No personal library** - Cannot access your personal Qobuz/Tidal favorites
 
 ### Configuration
 
 ```env
 MUSIC_SERVICE=SquidWTF
-SQUIDWTF_SOURCE=Qobuz  # or Tidal, or AmazonMusic
+SQUIDWTF_SOURCE=Qobuz  # or Tidal
 SQUIDWTF_QUALITY=27    # See quality options below
 ```
 
@@ -58,25 +55,6 @@ SQUIDWTF_QUALITY=27    # See quality options below
 | `LOSSLESS` | FLAC | CD quality lossless |
 | `HIGH` | AAC | 320 kbps |
 | `LOW` | AAC | 96 kbps |
-
-**Amazon Music backend:**
-
-| Value | Format | Description |
-|-------|--------|-------------|
-| `FLAC_24` | FLAC | Ultra HD, 24-bit (aliases: `ULTRAHD`, `BEST`) |
-| `FLAC_16` | FLAC | HD, 16-bit (alias: `HD`) |
-| `AAC` | AAC | 256 kbps (aliases: `AAC_256`, `HIGH`) |
-| `OPUS` | Opus | Opus |
-| `ATMOS` | Atmos | Dolby Atmos |
-
-### Amazon Music backend
-
-The Amazon Music backend streams through `amz.squid.wtf`. A few specifics set it apart from the Qobuz and Tidal backends.
-
-- **Automatic captcha** - The service is protected by a proof-of-work captcha. octo-fiesta solves it automatically, so no manual step is needed.
-- **Regional catalog** - The catalog depends on a country setting. Supported values are `US` (default), `DE` (Germany), and `AU` (Australia). See [Configuration](Configuration#squidwtf-settings).
-- **DRM decryption** - Amazon delivers CENC-encrypted CMAF streams. octo-fiesta decrypts them in pure .NET, with no external binary such as ffmpeg required.
-- **File container** - Downloads keep the MP4 container and are saved as `.m4a` regardless of the inner codec (FLAC, Opus, AAC). The container is preserved after decryption, with no remux step.
 
 ---
 
@@ -221,10 +199,10 @@ See [Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth
 
 ### For beginners / Testing
 
-**Recommended: SquidWTF**
-- No setup required
-- Instant access to music
-- Good quality (up to 24-bit FLAC)
+**Recommended: Deezer**
+- Free account is enough to get an ARL token
+- Large catalog, FLAC 16-bit with a paid plan
+- The default provider
 
 ### For best quality
 

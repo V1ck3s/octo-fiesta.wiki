@@ -1,6 +1,6 @@
 # Welcome to octo-fiesta Wiki
 
-**octo-fiesta** is a Subsonic API proxy server that transparently integrates multiple music streaming providers (Deezer, Qobuz, SquidWTF, Yandex Music) as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
+**octo-fiesta** is a Subsonic API proxy server that transparently integrates multiple music streaming providers (Deezer, Qobuz, Yandex Music, and the deprecated SquidWTF) as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
 
 ---
 
@@ -17,12 +17,12 @@
 
 ## Features
 
-- **Multi-Provider Architecture** - Pluggable music service system supporting Deezer, Qobuz, SquidWTF, and Yandex Music
+- **Multi-Provider Architecture** - Pluggable music service system supporting Deezer, Qobuz, Yandex Music, and the deprecated SquidWTF
 - **Transparent Proxy** - Acts as middleware between Subsonic clients and your Navidrome server
 - **Seamless Integration** - Automatically searches and streams music from your configured provider
 - **Automatic Downloads** - Songs are downloaded on-the-fly and cached for future use
 - **External Playlist Support** - Search, discover, and download playlists with automatic M3U generation
-- **Hi-Res Audio Support** - Qobuz supports up to 24-bit/192kHz FLAC, and the SquidWTF Amazon Music backend up to 24-bit FLAC
+- **Hi-Res Audio Support** - Qobuz supports up to 24-bit/192kHz FLAC
 - **Full Metadata Embedding** - Downloaded files include complete ID3 tags and embedded cover art
 - **Organized Library** - Configurable folder template with placeholders (`{artist}`, `{album}`, `{year}`, `{quality}`, etc.)
 
@@ -41,8 +41,7 @@
                         │ Music Providers              │
                         │  - Deezer                    │
                         │  - Qobuz                     │
-                        │  - SquidWTF (Qobuz / Tidal / │
-                        │    Amazon Music backends)    │
+                        │  - SquidWTF (deprecated)     │
                         │  - Yandex Music              │
                         └──────────────────────────────┘
 ```
@@ -64,7 +63,7 @@
 - **[Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-(User-ID-&-Token))** - How to obtain your Qobuz credentials
 - **[Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token))** - How to obtain your Yandex OAuth token
 
-SquidWTF requires no credentials.
+SquidWTF requires no credentials but is deprecated, the upstream squid.wtf music services are down.
 
 ### Technical Reference
 

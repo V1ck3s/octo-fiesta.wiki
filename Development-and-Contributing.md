@@ -76,8 +76,7 @@ octo-fiesta/
 │   │   └── SearchResult.cs
 │   ├── SquidWTF/                          # SquidWTF API response models
 │   │   ├── QobuzApiResponses.cs
-│   │   ├── TidalApiResponses.cs
-│   │   └── AmazonMusicApiResponses.cs
+│   │   └── TidalApiResponses.cs
 │   └── Subsonic/
 │       ├── ExternalPlaylist.cs
 │       └── ScanStatus.cs
@@ -85,7 +84,6 @@ octo-fiesta/
 │   ├── Common/                            # Shared services
 │   │   ├── BaseDownloadService.cs         # Template method base class
 │   │   ├── CacheCleanupService.cs         # Cache management
-│   │   ├── CmafCencDecryptor.cs           # Pure .NET CENC/CMAF decryption (Amazon Music)
 │   │   ├── Mp4DurationPatcher.cs          # MP4 duration fixups
 │   │   ├── PathHelper.cs                  # Path utilities
 │   │   ├── PlaylistIdHelper.cs            # ID parsing
@@ -102,10 +100,10 @@ octo-fiesta/
 │   │   ├── QobuzMetadataService.cs
 │   │   ├── QobuzBundleService.cs
 │   │   └── QobuzStartupValidator.cs
-│   ├── SquidWTF/                          # SquidWTF provider (Qobuz/Tidal/Amazon Music)
+│   ├── SquidWTF/                          # SquidWTF provider (Qobuz/Tidal)
 │   │   ├── SquidWTFDownloadService.cs
 │   │   ├── SquidWTFMetadataService.cs
-│   │   ├── SquidWTFCaptchaSolver.cs       # Amazon Music proof-of-work captcha
+│   │   ├── SquidWTFCaptchaSolver.cs       # Qobuz proof-of-work captcha
 │   │   └── SquidWTFStartupValidator.cs
 │   ├── Yandex/                            # Yandex Music provider
 │   │   ├── YandexDownloadService.cs

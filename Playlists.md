@@ -43,7 +43,7 @@ Most Subsonic clients cache the playlist list from the `getPlaylists` API call a
 
 ### SquidWTF Provider
 
-The SquidWTF provider supports playlists only with the **Tidal backend**. The **Qobuz** and **Amazon Music** backends do not, due to API limitations. If you need playlist functionality with SquidWTF, use the Tidal backend instead, or use Deezer, Qobuz, or Yandex directly with your own credentials.
+The SquidWTF provider supports playlists only with the **Tidal backend**. The **Qobuz** backend does not, due to API limitations. If you need playlist functionality, use Deezer, Qobuz, or Yandex directly with your own credentials.
 
 ---
 

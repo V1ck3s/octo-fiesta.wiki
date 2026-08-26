@@ -174,7 +174,7 @@ External (streaming provider) content uses typed IDs to distinguish from local c
 **Providers:**
 - `deezer` - Deezer content
 - `qobuz` - Qobuz content  
-- `squidwtf` - SquidWTF content (Qobuz, Tidal, or Amazon Music backend)
+- `squidwtf` - SquidWTF content (Qobuz or Tidal backend)
 - `yandex` - Yandex Music content
 
 **Legacy format:** `ext-deezer-{id}` (assumes song type) is also supported for backward compatibility.

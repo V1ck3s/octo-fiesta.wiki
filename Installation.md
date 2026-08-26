@@ -8,7 +8,7 @@ This guide covers all installation methods for octo-fiesta.
 - Credentials for at least one music provider (or use SquidWTF which requires no credentials):
   - **Deezer**: ARL token from browser cookies ([see guide](Getting-Deezer-Credentials-(ARL-Token)))
   - **Qobuz**: User ID + User Auth Token from browser localStorage ([see guide](Getting-Qobuz-Credentials-(User-ID-&-Token)))
-  - **SquidWTF**: No credentials needed (Qobuz, Tidal, or Amazon Music backends)
+  - **SquidWTF** (deprecated, upstream services down): No credentials needed
   - **Yandex Music**: OAuth token ([see guide](Getting-Yandex-Credentials-(OAuth-Token)))
 - Docker and Docker Compose (recommended) **or** [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) for manual installation
 
@@ -35,8 +35,8 @@ SUBSONIC_URL=http://your-navidrome-server:4533
 # Path where downloaded songs will be stored on the host
 DOWNLOAD_PATH=./downloads
 
-# Music service provider (Deezer, Qobuz, SquidWTF, or Yandex)
-MUSIC_SERVICE=SquidWTF
+# Music service provider (Deezer, Qobuz, Yandex, or SquidWTF (deprecated))
+MUSIC_SERVICE=Deezer
 
 # === External Playlists (optional) ===
 ENABLE_EXTERNAL_PLAYLISTS=true  # Enable/disable playlist support (default: true)
@@ -45,9 +45,9 @@ PLAYLISTS_DIRECTORY=playlists    # Directory name for M3U files (default: playli
 # === Folder Template (optional) ===
 # FOLDER_TEMPLATE={artist}/[{year}] {album} ({quality})/{track} - {title}
 
-# === SquidWTF Configuration (no credentials needed!) ===
-SQUIDWTF_SOURCE=Qobuz         # Backend: Qobuz, Tidal, or AmazonMusic (default: Qobuz)
-SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS, Amazon: FLAC_24/FLAC_16/AAC/OPUS/ATMOS
+# === SquidWTF Configuration (deprecated, upstream services down) ===
+SQUIDWTF_SOURCE=Qobuz         # Backend: Qobuz or Tidal (default: Qobuz)
+SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS
 # Optional — force a specific Tidal API instance (self-hosted hifi-api).
 # When set, the remote instance registry is NOT fetched.
 # SQUIDWTF_INSTANCE=https://hifi-api.mydomain.com
@@ -55,9 +55,6 @@ SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS
 # SQUIDWTF_INSTANCES_URL=https://tidal-uptime.geeked.wtf/
 # Optional — override the base URL of the Qobuz backend (self-hosted qobuz-dl).
 # SQUIDWTF_QOBUZ_BASE_URL=https://qobuz.mydomain.com
-# Amazon Music backend only. Regional catalog (US, DE, AU). No .env alias,
-# so set it as a direct env var in the compose environment block instead:
-#   - SquidWTF__Country=US
 
 # === Qobuz Configuration (if using Qobuz) ===
 QOBUZ_USER_AUTH_TOKEN=your-qobuz-token
@@ -206,12 +203,12 @@ When octo-fiesta starts successfully, you should see a startup validation messag
        octo-fiesta starting up...       
 ========================================
 
-  Music Service: SquidWTF
+  Music Service: Deezer
   Subsonic URL: http://localhost:4533
   Download Path: ./downloads
   
-  SquidWTF Source: Qobuz
-  SquidWTF Quality: 27
+  Deezer ARL: deed****
+  Deezer Quality: auto (highest available)
 
 ========================================
        Startup validation complete      

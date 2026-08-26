@@ -39,7 +39,6 @@ ext-{provider}-{type}-{id}
 | Deezer | `ext-deezer-album-789012` |
 | Qobuz | `ext-qobuz-album-abc123xyz` |
 | SquidWTF | `ext-squidwtf-album-456789` |
-| SquidWTF (Amazon Music) | `ext-squidwtf-album-B0CXXXXXXX` |
 | Yandex | `ext-yandex-album-3456789` |
 
 ### Artists
@@ -112,9 +111,8 @@ Each streaming provider uses different ID formats internally:
 SquidWTF uses the same ID format as its backend:
 - **Qobuz backend:** Same as Qobuz IDs
 - **Tidal backend:** Numeric IDs
-- **Amazon Music backend:** Amazon ASINs (alphanumeric, e.g. `B0DJ8M9KX1`)
 
-All SquidWTF content, including Amazon Music, uses the `squidwtf` provider identifier in external IDs.
+All SquidWTF content uses the `squidwtf` provider identifier in external IDs.
 
 ### Yandex
 

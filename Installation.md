@@ -8,8 +8,9 @@ This guide covers all installation methods for octo-fiesta.
 - Credentials for at least one music provider (or use SquidWTF which requires no credentials):
   - **Deezer**: ARL token from browser cookies ([see guide](Getting-Deezer-Credentials-(ARL-Token)))
   - **Qobuz**: User ID + User Auth Token from browser localStorage ([see guide](Getting-Qobuz-Credentials-(User-ID-&-Token)))
-  - **SquidWTF** (deprecated, upstream services down): No credentials needed
+  - **Tidal**: OAuth device login, no token to copy ([see guide](Getting-Tidal-Credentials-(OAuth-Tokens)))
   - **Yandex Music**: OAuth token ([see guide](Getting-Yandex-Credentials-(OAuth-Token)))
+  - **SquidWTF** (deprecated, upstream services down): No credentials needed
 - Docker and Docker Compose (recommended) **or** [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) for manual installation
 
 ---
@@ -35,7 +36,7 @@ SUBSONIC_URL=http://your-navidrome-server:4533
 # Path where downloaded songs will be stored on the host
 DOWNLOAD_PATH=./downloads
 
-# Music service provider (Deezer, Qobuz, Yandex, or SquidWTF (deprecated))
+# Music service provider (Deezer, Qobuz, Tidal, Yandex, or SquidWTF (deprecated))
 MUSIC_SERVICE=Deezer
 
 # === External Playlists (optional) ===
@@ -65,6 +66,11 @@ QOBUZ_QUALITY=FLAC  # FLAC, FLAC_24_HIGH, FLAC_24_LOW, FLAC_16, MP3_320
 DEEZER_ARL=your-deezer-arl-token
 DEEZER_QUALITY=FLAC  # FLAC, MP3_320, MP3_128
 
+# === Tidal Configuration (if using Tidal) ===
+# Tokens come from the device login, run once: docker compose run --rm octo-fiesta --tidal-login
+TIDAL_TOKEN_STORE=/config/tidal-tokens.json
+TIDAL_QUALITY=LOSSLESS  # HI_RES_LOSSLESS, LOSSLESS, HIGH, LOW
+
 # === Yandex Configuration (if using Yandex) ===
 YANDEX_OAUTH_TOKEN=your-yandex-oauth-token
 YANDEX_QUALITY=FLAC  # FLAC, MP3_320, AAC_256, AAC_192, MP3_192, AAC_64
@@ -79,6 +85,12 @@ docker-compose up -d
 ```
 
 The proxy will be available at `http://localhost:5274`.
+
+> **Using Tidal?** Run the device login once before starting the container, so the token store is populated.
+>
+> ```bash
+> docker compose run --rm octo-fiesta --tidal-login
+> ```
 
 ### Step 4 - Configure your Subsonic client
 

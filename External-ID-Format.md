@@ -15,7 +15,7 @@ ext-{provider}-{type}-{id}
 | Component | Description | Values |
 |-----------|-------------|--------|
 | `ext` | Prefix indicating external content | Always `ext` |
-| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `squidwtf`, `yandex` |
+| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `squidwtf`, `tidal`, `yandex` |
 | `{type}` | Content type | `song`, `album`, `artist`, `playlist` |
 | `{id}` | Provider-specific ID | Numeric or alphanumeric |
 
@@ -30,6 +30,7 @@ ext-{provider}-{type}-{id}
 | Deezer | `ext-deezer-song-123456789` |
 | Qobuz | `ext-qobuz-song-54091881` |
 | SquidWTF | `ext-squidwtf-song-54091881` |
+| Tidal | `ext-tidal-song-77712242` |
 | Yandex | `ext-yandex-song-12345678` |
 
 ### Albums
@@ -39,6 +40,7 @@ ext-{provider}-{type}-{id}
 | Deezer | `ext-deezer-album-789012` |
 | Qobuz | `ext-qobuz-album-abc123xyz` |
 | SquidWTF | `ext-squidwtf-album-456789` |
+| Tidal | `ext-tidal-album-77712233` |
 | Yandex | `ext-yandex-album-3456789` |
 
 ### Artists
@@ -48,6 +50,7 @@ ext-{provider}-{type}-{id}
 | Deezer | `ext-deezer-artist-259` |
 | Qobuz | `ext-qobuz-artist-123456` |
 | SquidWTF | `ext-squidwtf-artist-38324` |
+| Tidal | `ext-tidal-artist-12345` |
 | Yandex | `ext-yandex-artist-789012` |
 
 ### Playlists
@@ -56,7 +59,11 @@ ext-{provider}-{type}-{id}
 |----------|------------|
 | Deezer | `ext-deezer-playlist-908622995` |
 | Qobuz | `ext-qobuz-playlist-456789` |
+| Tidal | `ext-tidal-playlist-1c5d01ed-4f05-40c4-bd28-0f73099e9648` |
 | Yandex | `ext-yandex-playlist-1023456789` |
+
+Playlists are also addressed with the shorter `pl-{provider}-{externalId}` form used by the
+starring and M3U synchronisation code, for example `pl-tidal-1c5d01ed-4f05-40c4-bd28-0f73099e9648`.
 
 ---
 
@@ -113,6 +120,13 @@ SquidWTF uses the same ID format as its backend:
 - **Tidal backend:** Numeric IDs
 
 All SquidWTF content uses the `squidwtf` provider identifier in external IDs.
+
+### Tidal
+
+- **Songs:** Numeric (e.g., `77712242`)
+- **Albums:** Numeric (e.g., `77712233`)
+- **Artists:** Numeric (e.g., `12345`)
+- **Playlists:** UUID (e.g., `1c5d01ed-4f05-40c4-bd28-0f73099e9648`)
 
 ### Yandex
 

@@ -67,6 +67,7 @@ octo-fiesta/
 │   │   ├── DeezerSettings.cs
 │   │   ├── QobuzSettings.cs
 │   │   ├── SquidWTFSettings.cs
+│   │   ├── TidalSettings.cs
 │   │   ├── YandexSettings.cs
 │   │   └── LyricsSettings.cs
 │   ├── Download/                          # Download-related models
@@ -77,6 +78,8 @@ octo-fiesta/
 │   ├── SquidWTF/                          # SquidWTF API response models
 │   │   ├── QobuzApiResponses.cs
 │   │   └── TidalApiResponses.cs
+│   ├── Tidal/                             # Tidal API response models
+│   │   └── TidalApiResponses.cs
 │   └── Subsonic/
 │       ├── ExternalPlaylist.cs
 │       └── ScanStatus.cs
@@ -85,6 +88,8 @@ octo-fiesta/
 │   │   ├── BaseDownloadService.cs         # Template method base class
 │   │   ├── CacheCleanupService.cs         # Cache management
 │   │   ├── Mp4DurationPatcher.cs          # MP4 duration fixups
+│   │   ├── MultiSegmentHttpStream.cs      # Concatenates DASH segments into one stream
+│   │   ├── TidalDashManifestParser.cs     # DASH MPD to ordered segment list
 │   │   ├── PathHelper.cs                  # Path utilities
 │   │   ├── PlaylistIdHelper.cs            # ID parsing
 │   │   ├── QualityHelper.cs               # Quality utilities
@@ -105,6 +110,14 @@ octo-fiesta/
 │   │   ├── SquidWTFMetadataService.cs
 │   │   ├── SquidWTFCaptchaSolver.cs       # Qobuz proof-of-work captcha
 │   │   └── SquidWTFStartupValidator.cs
+│   ├── Tidal/                             # Tidal provider (own account, OAuth)
+│   │   ├── TidalAuthService.cs            # Device flow, token renewal, country code
+│   │   ├── TidalTokenStore.cs             # Persisted OAuth tokens
+│   │   ├── TidalLoginCommand.cs           # --tidal-login helper
+│   │   ├── TidalDownloadService.cs
+│   │   ├── TidalMetadataService.cs
+│   │   ├── TidalStreamDecryptor.cs        # AES-CTR for encrypted streams
+│   │   └── TidalStartupValidator.cs
 │   ├── Yandex/                            # Yandex Music provider
 │   │   ├── YandexDownloadService.cs
 │   │   ├── YandexMetadataService.cs

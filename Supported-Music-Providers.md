@@ -10,6 +10,7 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 |----------|---------------------|-------------|----------------|------------------|
 | [Deezer](#deezer) (default) | Yes | FLAC 16-bit | No | Yes |
 | [Qobuz](#qobuz) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
+| [Tidal](#tidal) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
 | [SquidWTF](#squidwtf) (deprecated) | No | FLAC 24-bit | Yes | Tidal backend only |
 
@@ -17,7 +18,7 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 
 ## SquidWTF
 
-> **⚠️ Deprecated.** The upstream squid.wtf music services are down. `qobuz.squid.wtf` no longer resolves, and the public Tidal instances only serve search results and 30-second previews. The Amazon Music and Deemix backends have been removed from octo-fiesta. The provider is kept for users running a self-hosted Tidal instance and may be removed in a future release. Use [Deezer](#deezer) (the current default) or another provider instead.
+> **⚠️ Deprecated.** The upstream squid.wtf music services are down. `qobuz.squid.wtf` no longer resolves, and the public Tidal instances only serve search results and 30-second previews. The Amazon Music and Deemix backends have been removed from octo-fiesta. The provider is kept for users running a self-hosted Tidal instance and may be removed in a future release. Use [Deezer](#deezer) (the current default) or the native [Tidal](#tidal) provider instead, which streams from your own account.
 
 [SquidWTF](https://squid.wtf/) is a third-party service that provided access to Qobuz and Tidal catalogs without requiring personal credentials.
 
@@ -153,6 +154,58 @@ This is useful for:
 
 ---
 
+## Tidal
+
+[Tidal](https://tidal.com/) is a streaming service with a large Hi-Res catalog. This provider talks to Tidal's own API with your account, so what you can download is decided by your subscription rather than by a third party.
+
+### Advantages
+
+- **Hi-Res audio** - FLAC 24-bit up to 192kHz with a HiFi Plus plan
+- **Playlist support** - Search and download Tidal playlists
+- **Automatic quality fallback** - Asks for the best tier and steps down until your plan is allowed to stream the track
+- **Rich metadata** - ISRC, copyright, multi-artist credits and high-resolution cover art
+
+### Limitations
+
+- **Subscription required** - A free or expired account can search but gets nothing to stream
+- **Quality follows the plan** - The quality setting is a ceiling; Tidal serves the best tier the subscription allows, so a mid plan gets AAC even when Hi-Res is requested
+- **HiFi Plus needed for Hi-Res** - Standard HiFi tops out at 16-bit FLAC
+- **Persistent token store required** - The refresh token has to survive restarts, see below
+- **Regional catalog** - Availability follows the country of your account and cannot be overridden
+
+### Configuration
+
+```env
+MUSIC_SERVICE=Tidal
+TIDAL_TOKEN_STORE=/config/tidal-tokens.json
+TIDAL_QUALITY=LOSSLESS
+```
+
+Tidal uses an OAuth device authorization flow rather than a copy-paste token. Run the login helper once, approve the printed link, and the tokens are written to the token store.
+
+```bash
+docker compose run --rm octo-fiesta --tidal-login
+```
+
+Keep the token store on a mounted volume. Access tokens are short-lived and renewed automatically, but a token store that is lost or read-only means logging in again.
+
+### Quality Options
+
+| Value | Format | Description |
+|-------|--------|-------------|
+| `HI_RES_LOSSLESS` | FLAC | Hi-Res lossless, 24-bit up to 192kHz (HiFi Plus) |
+| `LOSSLESS` | FLAC | CD quality lossless, 16-bit/44.1kHz (HiFi) |
+| `HIGH` | AAC | 320 kbps |
+| `LOW` | AAC | 96 kbps |
+
+Hi-Res tracks are delivered as FLAC inside a fragmented MP4 container and saved as `.m4a`. The audio is lossless, only the container differs.
+
+### Getting Credentials
+
+See [Getting Tidal Credentials (OAuth Tokens)](Getting-Tidal-Credentials-(OAuth-Tokens)) for detailed instructions.
+
+---
+
 ## Yandex Music
 
 [Yandex Music](https://music.yandex.com/) is a streaming service with a large catalog, strong in Russian and Eastern European music.
@@ -206,10 +259,10 @@ See [Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth
 
 ### For best quality
 
-**Recommended: Qobuz**
+**Recommended: Qobuz or Tidal**
 - True Hi-Res audio (24-bit/192kHz)
 - Best for audiophiles
-- Requires subscription
+- Requires subscription, HiFi Plus for Hi-Res on Tidal
 
 ### For best catalog / availability
 

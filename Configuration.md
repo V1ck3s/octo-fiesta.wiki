@@ -17,7 +17,7 @@ Configuration can be done via:
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server | *required* |
-| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Yandex`, or `SquidWTF` (deprecated) | `Deezer` |
+| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, or `SquidWTF` (deprecated) | `Deezer` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available | `false` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
@@ -76,7 +76,7 @@ FOLDER_TEMPLATE={genre}/{artist} - {year} - {album}/{disc}-{track} - {title}
 
 **How external playlists work:**
 
-1. Search for playlists from Deezer, Qobuz, or Yandex using the global search in your Subsonic client
+1. Search for playlists from Deezer, Qobuz, Tidal, or Yandex using the global search in your Subsonic client
 2. When you "star" (favorite) a playlist, octo-fiesta automatically downloads all tracks
 3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
 4. Individual tracks are added to the M3U as they are played or downloaded
@@ -215,6 +215,53 @@ If you want to keep using a community registry but the default one is down, over
 
 ---
 
+## Tidal Settings
+
+Tidal uses an OAuth device authorization flow, so there is no token to copy from a browser. Run `--tidal-login` once and the tokens are written to the token store. See [Getting Tidal Credentials (OAuth Tokens)](Getting-Tidal-Credentials-(OAuth-Tokens)) for the full procedure.
+
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
+| `Tidal:TokenStore` | `TIDAL_TOKEN_STORE` | Path of the JSON file holding the OAuth tokens. Must stay writable, renewals are written back to it | `./tidal-tokens.json` |
+| `Tidal:Quality` | `TIDAL_QUALITY` | Preferred audio quality | *auto (best your subscription allows)* |
+| `Tidal:ClientId` | `TIDAL_CLIENT_ID` | Device client octo-fiesta authenticates as. Identifies the application, not your account | *built-in working pair* |
+| `Tidal:ClientSecret` | `TIDAL_CLIENT_SECRET` | Secret matching the client id | *built-in working pair* |
+| `Tidal:AccessToken` | `TIDAL_ACCESS_TOKEN` | Access token obtained elsewhere, takes precedence over the token store | *optional* |
+| `Tidal:RefreshToken` | `TIDAL_REFRESH_TOKEN` | Refresh token obtained elsewhere, takes precedence over the token store | *optional* |
+| `Tidal:UserId` | `TIDAL_USER_ID` | Tidal user ID, resolved from the session when empty | *optional* |
+| `Tidal:CountryCode` | `TIDAL_COUNTRY_CODE` | Country code driving catalogue availability, resolved from the account when empty | *optional* |
+
+### Tidal Device Client
+
+Tidal requires applications to identify themselves with a client id and secret. This is not a
+per-user credential, it is the same for every install and logging in does not change it, so
+octo-fiesta ships with a pair that works.
+
+Tidal retires device clients from time to time. A retired one is easy to recognise because it
+still signs in and searches normally while refusing playback with `subStatus` 4005 and refusing
+token renewal with `Client id <n> not found`. When that happens you can point octo-fiesta at a
+working client yourself instead of waiting for a new release.
+
+```env
+TIDAL_CLIENT_ID=theWorkingClientId
+TIDAL_CLIENT_SECRET=theMatchingSecret
+```
+
+Tokens are bound to the client that issued them. After changing the pair the stored tokens are
+ignored and you have to run `--tidal-login` again, which octo-fiesta says in the log.
+
+### Tidal Quality Options
+
+| Value | Description |
+|-------|-------------|
+| `HI_RES_LOSSLESS` | FLAC 24-bit up to 192kHz, requires HiFi Plus |
+| `LOSSLESS` | FLAC 16-bit/44.1kHz, requires HiFi |
+| `HIGH` | AAC 320 kbps |
+| `LOW` | AAC 96 kbps |
+
+If not specified, octo-fiesta asks for `HI_RES_LOSSLESS`. The setting is a ceiling: Tidal serves the best tier your subscription allows, and the downloaded file is labelled from what was actually delivered.
+
+---
+
 ## Yandex Music Settings
 
 Yandex Music requires an OAuth token. See [Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token)) for how to obtain it.
@@ -269,6 +316,24 @@ DEEZER_ARL_FALLBACK=optional_backup_token
 DEEZER_QUALITY=FLAC
 ```
 
+### Docker with Tidal
+
+`.env` file:
+
+```env
+SUBSONIC_URL=http://navidrome:4533
+DOWNLOAD_PATH=./downloads
+MUSIC_SERVICE=Tidal
+TIDAL_TOKEN_STORE=/config/tidal-tokens.json
+TIDAL_QUALITY=LOSSLESS
+```
+
+Then run the login once, so the token store is populated before the first start.
+
+```bash
+docker compose run --rm octo-fiesta --tidal-login
+```
+
 ### Docker with Yandex Music
 
 `.env` file:
@@ -314,6 +379,10 @@ YANDEX_QUALITY=FLAC
     "Instances": null,
     "InstancesUrl": null
   },
+  "Tidal": {
+    "TokenStore": "/config/tidal-tokens.json",
+    "Quality": "LOSSLESS"
+  },
   "Yandex": {
     "OAuthToken": "your-yandex-oauth-token",
     "Quality": "FLAC",
@@ -341,6 +410,9 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `SQUIDWTF_INSTANCE` | `SquidWTF__Instances__0` | `SquidWTF:Instances[0]` |
 | `SQUIDWTF_INSTANCES_URL` | `SquidWTF__InstancesUrl` | `SquidWTF:InstancesUrl` |
 | *(no alias)* | `SquidWTF__Country` | `SquidWTF:Country` |
+| `TIDAL_TOKEN_STORE` | `Tidal__TokenStore` | `Tidal:TokenStore` |
+| `TIDAL_QUALITY` | `Tidal__Quality` | `Tidal:Quality` |
+| `TIDAL_REFRESH_TOKEN` | `Tidal__RefreshToken` | `Tidal:RefreshToken` |
 | `YANDEX_OAUTH_TOKEN` | `Yandex__OAuthToken` | `Yandex:OAuthToken` |
 | `YANDEX_LANGUAGE` | `Yandex__Language` | `Yandex:Language` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |

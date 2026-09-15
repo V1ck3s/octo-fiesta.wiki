@@ -40,6 +40,10 @@ FOLDER_TEMPLATE={artist}/[{year}] {album} ({quality})/{track} - {title}
 # Genre-based
 FOLDER_TEMPLATE={genre}/{artist} - {year} - {album}/{disc}-{track} - {title}
 # → Alternative/Radiohead - 1997 - OK Computer/1-06 - Karma Police.mp3
+
+# One folder per artist letter
+FOLDER_TEMPLATE={artistLetter}/{artist}/{album}/{track} - {title}
+# → R/Radiohead/OK Computer/06 - Karma Police.mp3
 ```
 
 ---

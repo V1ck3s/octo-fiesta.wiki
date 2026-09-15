@@ -30,6 +30,7 @@ The `FOLDER_TEMPLATE` setting controls how downloaded files are organized on dis
 
 | Placeholder | Description | Example | Fallback |
 |-------------|-------------|---------|----------|
+| `{artistLetter}` | First character of `{artist}`, uppercased, accents folded | `R` | `Unknown` |
 | `{artist}` | Album artist (or track artist if no album artist) | `Radiohead` | — |
 | `{album}` | Album name | `OK Computer` | — |
 | `{title}` | Track title | `Karma Police` | — |
@@ -44,6 +45,8 @@ The `FOLDER_TEMPLATE` setting controls how downloaded files are organized on dis
 - The last segment becomes the file name (the extension is added automatically)
 - Each segment is sanitized for filesystem compatibility
 - If `{track}` is empty (no track number), leftover ` - ` separators are cleaned up automatically
+- `{artistLetter}` folds accents onto the base letter, so `Étienne Daho` lands in `E` alongside `Elton John`
+- `{artistLetter}` keeps digits and symbols as they are, so `50 Cent` gets its own `5` folder
 
 **Examples:**
 
@@ -59,6 +62,10 @@ FOLDER_TEMPLATE={artist}/[{year}] {album} ({quality})/{track} - {title}
 # Genre-based with disc number
 FOLDER_TEMPLATE={genre}/{artist} - {year} - {album}/{disc}-{track} - {title}
 # → Alternative/Radiohead - 1997 - OK Computer/1-06 - Karma Police.mp3
+
+# Artists bucketed into one folder per letter
+FOLDER_TEMPLATE={artistLetter}/{artist}/{album}/{track} - {title}
+# → R/Radiohead/OK Computer/06 - Karma Police.mp3
 ```
 
 ### Library

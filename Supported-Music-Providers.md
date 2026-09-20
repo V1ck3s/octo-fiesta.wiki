@@ -181,7 +181,7 @@ TIDAL_TOKEN_STORE=/config/tidal-tokens.json
 TIDAL_QUALITY=LOSSLESS
 ```
 
-Tidal uses an OAuth device authorization flow rather than a copy-paste token. Run the login helper once, approve the printed link, and the tokens are written to the token store.
+Tidal uses an OAuth login rather than a copy-paste token. Run the login helper once, log in through the address it prints, paste the redirect back, and the tokens are written to the token store. The helper explains where to find that redirect, which Tidal does not leave in the address bar.
 
 ```bash
 docker compose run --rm octo-fiesta --tidal-login

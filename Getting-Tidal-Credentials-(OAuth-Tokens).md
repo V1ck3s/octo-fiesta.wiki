@@ -6,23 +6,26 @@ This guide explains how to obtain the Tidal OAuth tokens required to configure o
 
 - An active Tidal subscription. A free or expired account can browse and search but cannot stream full tracks.
 - A Tidal HiFi Plus plan if you want `HI_RES_LOSSLESS`. Standard HiFi tops out at `LOSSLESS`.
-- A web browser to approve the device authorization.
+- A web browser to log in.
 - A writable path for the token store, so the refresh token survives restarts.
 
 ## How the login works
 
-Tidal does not expose a copy-paste cookie like Deezer or a token in local storage like Qobuz. It uses an OAuth 2.0 device authorization flow, the same one used by TV and console apps.
+Tidal does not expose a copy-paste cookie like Deezer or a token in local storage like Qobuz. It uses an OAuth 2.0 authorization code flow with PKCE, the same one the Tidal web player uses.
 
-1. octo-fiesta asks `auth.tidal.com` for a device code
-2. You open a short link in your browser and approve the request with your Tidal account
-3. octo-fiesta polls until you approve, then receives an access token and a refresh token
-4. The access token expires after four hours and is renewed automatically with the refresh token
+1. octo-fiesta builds an authorization address and prints it
+2. You open it in your browser and log in with your Tidal account
+3. Tidal redirects to a `tidal.com` address carrying a single-use code, then bounces to its home page
+4. You fish that address out of the browser network log and paste it back into the helper, which exchanges the code for an access token and a refresh token
+5. The access token expires after four hours and is renewed automatically with the refresh token
 
 You only do the browser step once. After that the provider keeps itself authenticated.
 
+The round trip through your browser is not a quirk of the implementation. Tidal's login page sits behind a bot check that only a real browser clears, and the redirect is where the code surfaces. Step 2 covers the fiddly part, which is that the redirect does not stay on screen.
+
 ## Step 1 - Run the login helper
 
-Run the interactive login. It prints a link, waits for you to approve it, and writes the resulting tokens to the token store.
+Run the interactive login. It prints an address, waits for you to paste back the redirect it produced, and writes the resulting tokens to the token store.
 
 ### Using Docker
 
@@ -36,16 +39,30 @@ docker compose run --rm octo-fiesta --tidal-login
 dotnet run -- --tidal-login
 ```
 
-## Step 2 - Approve the device in your browser
+## Step 2 - Log in with your browser
 
 The helper prints something like this.
 
 ```
-Open https://link.tidal.com/ABC12 and log in with your Tidal account.
-Waiting for approval... (expires in 5 minutes)
+Open this address in your browser and log in with your Tidal account.
+
+https://login.tidal.com/authorize?response_type=code&client_id=...
+
+Tidal redirects once and then bounces straight to its home page, so the address
+bar does not keep what is needed. Open the browser developer tools on the Network
+tab before logging in, with "Preserve log" enabled, and look afterwards for the
+request whose address starts with:
+
+  https://tidal.com/login/auth?code=
+
+Paste that whole address here, or just the value of its code parameter.
+
+Address or code:
 ```
 
-Open the link, sign in if prompted, and confirm the device. The helper detects the approval within a few seconds and prints a summary.
+The awkward part is that the code never stays on screen. Tidal redirects to `https://tidal.com/login/auth?code=...` and immediately sends you on to the home page, so by the time you look at the address bar the code is gone.
+
+Open the developer tools before you log in, on the Network tab, and switch on **Preserve log** so the redirect survives the navigation. After logging in, sort through the requests for the one whose address starts with `https://tidal.com/login/auth?code=`. Copy that address, paste it at the prompt, and the helper prints a summary. Pasting the value of the `code` parameter on its own works just as well.
 
 ```
 Tidal login successful.
@@ -55,7 +72,7 @@ Tidal login successful.
   Token store: /config/tidal-tokens.json
 ```
 
-If the link expires before you approve it, run the helper again to get a fresh one.
+A code is single use and expires quickly. If the exchange is refused, run the helper again for a fresh one.
 
 ## Step 3 - Configure octo-fiesta
 
@@ -92,15 +109,29 @@ services:
 }
 ```
 
-### Changing the device client
+### Changing the client
 
-octo-fiesta identifies itself to Tidal with a device client id and secret. This is an
-application credential, not an account one, so it is the same for everyone and the login does
-not change it. The built-in pair works today.
+octo-fiesta identifies itself to Tidal with a client id. This is an application credential, not
+an account one, so it is the same for everyone and the login does not change it. The built-in
+one works today.
+
+The client matters more than it looks. What an account may stream is decided by the client as
+well as by the subscription, and most clients are not entitled to the `LOSSLESS` tier. On a
+client that lacks it, asking for `LOSSLESS` is answered with `HIGH` in AAC, with no error, and
+tracks published only in 16-bit become impossible to get as FLAC. The built-in client is the
+one found entitled to every tier.
 
 If Tidal retires it, the symptom is unmistakable. Login and search keep working while every
 download fails with `subStatus` 4005 and the token stops renewing with `Client id <n> not
 found`. You can then switch to a working client without waiting for a release.
+
+```env
+TIDAL_CLIENT_ID=theWorkingClientId
+```
+
+A secret is only needed for a limited input device client, the kind used by TV apps. Setting
+one switches the helper to the device authorization flow, where you approve a short link
+instead of pasting an address back.
 
 ```env
 TIDAL_CLIENT_ID=theWorkingClientId
@@ -162,7 +193,9 @@ An account without an active subscription authenticates fine but cannot stream, 
 
 If not specified, octo-fiesta asks for `HI_RES_LOSSLESS`. Tidal usually answers with the best tier your subscription is entitled to rather than refusing, so asking high costs nothing. A tier that is refused outright makes octo-fiesta step down one level and try again.
 
-The setting is a ceiling, not a guarantee. A `PREMIUM` plan asked for `HI_RES_LOSSLESS` is served `HIGH`, and the downloaded file is labelled from what Tidal actually delivered, not from what was requested.
+The setting is a ceiling, not a guarantee. Ask for `HI_RES_LOSSLESS` on a track published only in 16-bit and Tidal answers `LOSSLESS`, and the downloaded file is labelled from what Tidal actually delivered, not from what was requested.
+
+A lossless request answered in AAC is different, and it is logged as a warning rather than passed over in silence. It means the track has no lossless stream for your account, or that the configured client is not entitled to one.
 
 `HI_RES` is also accepted for compatibility with older configurations. It maps to the legacy MQA-encoded tier, which Tidal has been retiring in favour of `HI_RES_LOSSLESS`. Prefer `HI_RES_LOSSLESS` for true 24-bit FLAC.
 
@@ -202,7 +235,8 @@ For anyone working on the provider itself, these are the endpoints involved.
 
 | Purpose | Endpoint |
 |---------|----------|
-| Device authorization | `POST https://auth.tidal.com/v1/oauth2/device_authorization` |
+| Authorization, opened in a browser | `GET https://login.tidal.com/authorize` |
+| Device authorization, limited input clients only | `POST https://auth.tidal.com/v1/oauth2/device_authorization` |
 | Token exchange and refresh | `POST https://auth.tidal.com/v1/oauth2/token` |
 | Session check | `GET https://api.tidal.com/v1/sessions` |
 | Subscription | `GET https://api.tidal.com/v1/users/{userId}/subscription` |
@@ -211,13 +245,16 @@ For anyone working on the provider itself, these are the endpoints involved.
 
 Notes on the flow.
 
-- The device authorization call takes a `client_id` and the scope `r_usr+w_usr+w_sub`. The token calls additionally need the client secret of a Tidal device client, which is embedded in octo-fiesta rather than configured by the user. The secret goes in the form body, not in an HTTP Basic header, because Tidal's CDN rejects Basic-authenticated token calls with a 403 before they reach the API. Sending the credentials in the body reaches the API and is accepted for the device code grant.
+- The built-in client is public, so it has no secret and logs in with PKCE. The authorization call carries `response_type=code`, the `client_id`, a `client_unique_key`, the S256 `code_challenge`, `redirect_uri=https://tidal.com/login/auth` and the scope `r_usr w_usr`, with spaces sent as `+` the way the web client sends them. The code exchange repeats the redirect URI, the unique key and the `code_verifier`. Nothing else authenticates the call.
+- `login.tidal.com` is behind a bot check that answers 403 with a JavaScript challenge to anything that is not a browser. The authorization step therefore cannot be automated, only handed to the user. The token endpoint on `auth.tidal.com` is not affected.
+- A limited input device client is still supported, and configuring a client secret is what selects it. Its device authorization call takes a `client_id` and the scope `r_usr+w_usr+w_sub`, and its token calls add the secret in the form body rather than in an HTTP Basic header, because Tidal's CDN rejects Basic-authenticated token calls with a 403 before they reach the API.
 - Requests need a device-client user agent for the same reason.
-- While polling, Tidal answers HTTP 400 with `sub_status` 1002 for as long as the user has not approved yet. Any other error status means the flow failed and should not be retried.
+- While polling a device authorization, Tidal answers HTTP 400 with `sub_status` 1002 for as long as the user has not approved yet. Any other error status means the flow failed and should not be retried.
 - A refresh grant returns a new access token but no new refresh token, so the existing one is kept.
 - Every catalogue endpoint requires a `countryCode` query parameter. It comes from the account and is cached in the token store.
 - `playbackinfopostpaywall` takes `audioquality`, `playbackmode=STREAM` and `assetpresentation=FULL`. It returns a base64-encoded manifest containing the stream URLs, the codec, and a `keyId` when the stream is encrypted. The response repeats the `audioQuality` actually granted, which is often lower than the one requested, so that is the value the file is labelled with. A tier refused outright answers `401` with `subStatus` 4005, as does a manifest that fails to decode or comes back as a preview clip, and the request is then retried one tier lower.
-- Tidal retires device clients over time. A retired client still completes the device flow and reads the catalogue, but its stream requests answer `subStatus` 4005 and its refresh grant answers `Client id <n> not found` after parsing a token it has just issued. When changing the embedded client, test playback and renewal, not just login.
+- Tidal retires clients over time. A retired client still completes its login and reads the catalogue, but its stream requests answer `subStatus` 4005 and its refresh grant answers `Client id <n> not found` after parsing a token it has just issued. When changing the embedded client, test playback and renewal, not just login.
+- Entitlement is carried by the client, not only by the subscription. On the same account, `GET /v1/users/{userId}/subscription` reports a different `highestSoundQuality` depending on which client asks, and a client without the `LOSSLESS` tier answers a `LOSSLESS` request with `HIGH` in AAC rather than with an error. That silent substitution is what makes an unentitled client hard to spot, so a new one has to be checked against a track published only in 16-bit, not just against a Hi-Res one.
 - Playlist payloads carry `created` with the offset written as `+0000` rather than `+00:00`, which `System.Text.Json` refuses to bind to a date. The field is read as text and parsed separately.
 - Hi-Res streams arrive as a DASH manifest rather than a single file, which `TidalDashManifestParser` flattens into an ordered segment list.
 

@@ -237,23 +237,34 @@ Tidal uses an OAuth device authorization flow, so there is no token to copy from
 | `Tidal:UserId` | `TIDAL_USER_ID` | Tidal user ID, resolved from the session when empty | *optional* |
 | `Tidal:CountryCode` | `TIDAL_COUNTRY_CODE` | Country code driving catalogue availability, resolved from the account when empty | *optional* |
 
-### Tidal Device Client
+### Tidal Client
 
-Tidal requires applications to identify themselves with a client id and secret. This is not a
-per-user credential, it is the same for every install and logging in does not change it, so
-octo-fiesta ships with a pair that works.
+Tidal requires applications to identify themselves with a client id. This is not a per-user
+credential, it is the same for every install and logging in does not change it, so octo-fiesta
+ships with one that works.
 
-Tidal retires device clients from time to time. A retired one is easy to recognise because it
+The client also decides what the account may stream. Most clients are not entitled to the
+`LOSSLESS` tier and answer a `LOSSLESS` request with `HIGH` in AAC, with no error at all. The
+built-in one is entitled to every tier, which is why it is the default.
+
+Tidal retires clients from time to time. A retired one is easy to recognise because it
 still signs in and searches normally while refusing playback with `subStatus` 4005 and refusing
 token renewal with `Client id <n> not found`. When that happens you can point octo-fiesta at a
 working client yourself instead of waiting for a new release.
 
 ```env
 TIDAL_CLIENT_ID=theWorkingClientId
+```
+
+A secret is only needed for a limited input device client, the kind used by TV apps, and
+setting one switches the login helper to the device authorization flow.
+
+```env
+TIDAL_CLIENT_ID=theWorkingClientId
 TIDAL_CLIENT_SECRET=theMatchingSecret
 ```
 
-Tokens are bound to the client that issued them. After changing the pair the stored tokens are
+Tokens are bound to the client that issued them. After changing it the stored tokens are
 ignored and you have to run `--tidal-login` again, which octo-fiesta says in the log.
 
 ### Tidal Quality Options

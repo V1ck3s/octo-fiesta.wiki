@@ -18,7 +18,7 @@ Configuration can be done via:
 |---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server | *required* |
 | `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, or `SquidWTF` (deprecated) | `Deezer` |
-| `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available | `false` |
+| `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album | `false` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
 

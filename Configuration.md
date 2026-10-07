@@ -73,6 +73,26 @@ FOLDER_TEMPLATE={artistLetter}/{artist}/{album}/{track} - {title}
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
 | `Library:DownloadPath` | `DOWNLOAD_PATH` | Directory where downloaded songs are stored | *required* |
+| `<Provider>:DownloadPath` | `<PROVIDER>_DOWNLOAD_PATH` | Directory a single provider downloads into | `Library:DownloadPath` |
+
+#### Per-provider download path
+
+Every provider downloads into `Library:DownloadPath`. Declaring `<Provider>:DownloadPath` sends one of them to a directory of its own while the others keep using the shared one. The accepted provider names are `Deezer`, `Qobuz`, `Tidal`, `Yandex` and `SquidWTF`.
+
+```bash
+# Deezer writes to its own folder, every other provider keeps the shared path
+Deezer__DownloadPath=/music/deezer
+```
+
+Under Docker the value is the path inside the container, so it needs a volume of its own. The `.env` variables are `DEEZER_DOWNLOAD_PATH`, `QOBUZ_DOWNLOAD_PATH`, `TIDAL_DOWNLOAD_PATH`, `YANDEX_DOWNLOAD_PATH` and `SQUIDWTF_DOWNLOAD_PATH`, and `docker-compose.yml` ships a commented example of the volume to add. A variable left empty counts as not set.
+
+```yaml
+    volumes:
+      - ./downloads:/app/downloads
+      - ./downloads-deezer:/music/deezer
+```
+
+Two things to keep in mind. Your music server has to index the extra directory, otherwise it never sees those downloads. And playlists stay in a single folder under the shared path, so an M3U referencing a redirected track uses an absolute path instead of a relative one.
 
 ### External Playlists
 
@@ -85,7 +105,7 @@ FOLDER_TEMPLATE={artistLetter}/{artist}/{album}/{track} - {title}
 
 1. Search for playlists from Deezer, Qobuz, Tidal, or Yandex using the global search in your Subsonic client
 2. When you "star" (favorite) a playlist, octo-fiesta automatically downloads all tracks
-3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
+3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks, or absolute paths for a track sent elsewhere by a per-provider download path
 4. Individual tracks are added to the M3U as they are played or downloaded
 
 See [Playlists](Playlists) for more details and known limitations.
@@ -423,6 +443,7 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `SUBSONIC_URL` | `Subsonic__Url` | `Subsonic:Url` |
 | `MUSIC_SERVICE` | `Subsonic__MusicService` | `Subsonic:MusicService` |
 | `DOWNLOAD_PATH` | `Library__DownloadPath` | `Library:DownloadPath` |
+| `DEEZER_DOWNLOAD_PATH` | `Deezer__DownloadPath` | `Deezer:DownloadPath` |
 | `DEEZER_ARL` | `Deezer__Arl` | `Deezer:Arl` |
 | `SQUIDWTF_SOURCE` | `SquidWTF__Source` | `SquidWTF:Source` |
 | `SQUIDWTF_INSTANCE` | `SquidWTF__Instances__0` | `SquidWTF:Instances[0]` |

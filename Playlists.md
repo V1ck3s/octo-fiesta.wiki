@@ -14,7 +14,7 @@ octo-fiesta supports discovering and downloading playlists from streaming provid
 
 1. **Search**: Use global search in your Subsonic client to find playlists from Deezer, Qobuz, Tidal, or Yandex
 2. **Star to Download**: When you "star" (favorite) an external playlist, octo-fiesta automatically downloads all tracks
-3. **M3U Generation**: An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
+3. **M3U Generation**: An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks. A track sent elsewhere by a per-provider download path is referenced by absolute path
 4. **Library Integration**: Downloaded tracks appear in your Navidrome library after a rescan
 
 ---

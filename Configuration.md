@@ -92,7 +92,7 @@ Under Docker the value is the path inside the container, so it needs a volume of
       - ./downloads-deezer:/music/deezer
 ```
 
-Two things to keep in mind. Your music server has to index the extra directory, otherwise it never sees those downloads. And playlists stay in a single folder under the shared path, so an M3U referencing a redirected track uses an absolute path instead of a relative one.
+One thing to keep in mind. Your music server has to index the extra directory, otherwise it never sees those downloads. Playlists stay in a single folder under the shared path and reference a redirected track by a relative path that walks into the other directory, which the music server resolves as long as both directories sit inside the same library.
 
 ### External Playlists
 
@@ -105,7 +105,7 @@ Two things to keep in mind. Your music server has to index the extra directory, 
 
 1. Search for playlists from Deezer, Qobuz, Tidal, or Yandex using the global search in your Subsonic client
 2. When you "star" (favorite) a playlist, octo-fiesta automatically downloads all tracks
-3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks, or absolute paths for a track sent elsewhere by a per-provider download path
+3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
 4. Individual tracks are added to the M3U as they are played or downloaded
 
 See [Playlists](Playlists) for more details and known limitations.

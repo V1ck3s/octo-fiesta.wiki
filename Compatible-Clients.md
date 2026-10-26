@@ -15,6 +15,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | [Supersonic](https://github.com/dweymouth/supersonic) | Windows, macOS, Linux | Modern Go-based client |
 | [Subplayer](https://github.com/peguerosdc/subplayer) | Web | Lightweight web player |
 | [Aurial](https://github.com/shrimpza/aurial) | Web | Simple web-based player |
+| [NaviBeat](https://navibeat.app) | Windows, macOS, Linux |  |
 
 ### Android
 
@@ -23,6 +24,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on iOS) |
 | [Tempus](https://github.com/eddyizm/tempus) | Open-source Android client |
 | [Substreamer](https://substreamerapp.com/) | Feature-rich Android app |
+| [NaviBeat](https://navibeat.app) |  |
 
 ### iOS
 
@@ -31,6 +33,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on Android) |
 | [Narjo](https://www.reddit.com/r/NarjoApp/) | Community-driven iOS client |
 | [BeatsX](https://apps.apple.com/app/beatsx-a-subsonic-client/id6740871790) | Modern iOS Subsonic client |
+| [NaviBeat](https://navibeat.app) |  |
 
 ---
 
@@ -66,6 +69,10 @@ For the best experience with octo-fiesta:
 1. **Enable server-side search** - This ensures searches query octo-fiesta instead of using cached results
 2. **Disable offline mode** - Offline modes bypass the server, preventing streaming provider integration
 3. **Set quality to "Original"** - Let octo-fiesta handle quality selection based on your configuration
+
+Items from streaming services display a small provider badge next to the title, such as `DEEZER`, `QOBUZ`, `TIDAL`, `YANDEX` or `SQUIDWTF`, to distinguish them from local music. These badges do not imply that every provider was tested.
+
+iOS, iPadOS, macOS and tvOS share the same Subsonic client. The reported tests were performed on iOS only. Linux, Windows and Android have not been tested.
 
 ---
 

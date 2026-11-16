@@ -21,6 +21,17 @@ Configuration can be done via:
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album | `false` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
+| `Subsonic:StreamWhileDownloading` | `STREAM_WHILE_DOWNLOADING` | Start playing a track that is not downloaded yet while it downloads, instead of once the whole file is downloaded and tagged. See [Stream while downloading](#stream-while-downloading) | `false` |
+| `Subsonic:StreamPrebufferSeconds` | `STREAM_PREBUFFER_SECONDS` | Seconds of audio downloaded before such a track starts playing, to avoid a stuttering beginning. `0` starts as soon as the first bytes arrive. Only used with `STREAM_WHILE_DOWNLOADING=true` | `3` |
+
+### Stream while downloading
+
+This mode is off by default. It works with Deezer, Qobuz, Yandex, and Tidal at `LOSSLESS`, which announce the file size. Other providers keep waiting for the full download.
+
+When it is enabled, keep in mind the following limits.
+- The track being played does not wait for a `MAX_CONCURRENT_DOWNLOADS` slot, so skipping through tracks downloads them side by side.
+- The file sent during the download, and for a while after it so seeking stays consistent, has no tags. The client gets them from the Subsonic API.
+- A seek past what is downloaded waits for that part to arrive.
 
 ### Folder Template
 

@@ -22,6 +22,7 @@ Configuration can be done via:
 | `Subsonic:StarMode` | `STAR_MODE` | What starring a song or album from a streaming provider does. `Download` downloads it to the library. `DownloadAndFavorite` also adds it to the Subsonic server's favorites once the library scan has picked it up. Items already in the library are always added to the favorites | `Download` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
+| `Subsonic:TrustedProxies` | `TRUSTED_PROXIES` | Reverse proxies allowed to give the client address, as IP addresses or CIDR ranges separated by commas. See [Client address](#client-address) | *none* |
 | `Subsonic:StreamWhileDownloading` | `STREAM_WHILE_DOWNLOADING` | Start playing a track that is not downloaded yet while it downloads, instead of once the whole file is downloaded and tagged. See [Stream while downloading](#stream-while-downloading) | `false` |
 | `Subsonic:StreamPrebufferSeconds` | `STREAM_PREBUFFER_SECONDS` | Seconds of audio downloaded before such a track starts playing, to avoid a stuttering beginning. `0` starts as soon as the first bytes arrive. Only used with `STREAM_WHILE_DOWNLOADING=true` | `3` |
 
@@ -33,6 +34,14 @@ When it is enabled, keep in mind the following limits.
 - The track being played does not wait for a `MAX_CONCURRENT_DOWNLOADS` slot, so skipping through tracks downloads them side by side.
 - The file sent during the download, and for a while after it so seeking stays consistent, has no tags. The client gets them from the Subsonic API.
 - A seek past what is downloaded waits for that part to arrive.
+
+### Client address
+
+octo-fiesta tells the Subsonic server which client each request comes from, in the `X-Forwarded-For` and `X-Real-IP` headers. Navidrome then logs the client's address instead of octo-fiesta's, so tools like fail2ban or CrowdSec can ban whoever fails to log in.
+
+When a reverse proxy sits in front of octo-fiesta, list it in `TRUSTED_PROXIES`, for example `172.18.0.0/16` for a Docker network. octo-fiesta then reads the client address from the `X-Forwarded-For` header that proxy adds. Requests from anywhere else keep the address they come from, so a client cannot pretend to be someone else.
+
+Navidrome only believes these headers from addresses listed in `ND_EXTAUTH_TRUSTEDSOURCES`, so add octo-fiesta's address there. That setting also lets a trusted source log a user in with the `Remote-User` header. octo-fiesta never passes that header on from a client, but anything else you list there can, so keep the list short.
 
 ### Folder Template
 
@@ -470,5 +479,6 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `YANDEX_LANGUAGE` | `Yandex__Language` | `Yandex:Language` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |
 | `DISABLE_LIBRARY_SCAN` | `Subsonic__DisableLibraryScan` | `Subsonic:DisableLibraryScan` |
+| `TRUSTED_PROXIES` | `Subsonic__TrustedProxies` | `Subsonic:TrustedProxies` |
 
 The full mapping is defined in `docker-compose.yml`.

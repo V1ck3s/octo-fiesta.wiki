@@ -22,6 +22,7 @@ Configuration can be done via:
 | `Subsonic:StarMode` | `STAR_MODE` | What starring a song or album from a streaming provider does. `Download` downloads it to the library. `DownloadAndFavorite` also adds it to the Subsonic server's favorites once the library scan has picked it up. Items already in the library are always added to the favorites | `Download` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
+| `Subsonic:ReuseLibraryTracks` | `REUSE_LIBRARY_TRACKS` | Play a recording the library already holds on another album, such as a hit that is also on a compilation, instead of downloading it again. Set to `false` to download every album in full, at the cost of duplicate files | `true` |
 | `Subsonic:ExternalAdminsOnly` | `EXTERNAL_ADMINS_ONLY` | Only Subsonic admins see and download music from the streaming provider. Other users get their library as if octo-fiesta were not there, with no search results, downloads or quality upgrades from the provider | `false` |
 | `Subsonic:TrustedProxies` | `TRUSTED_PROXIES` | Reverse proxies allowed to give the client address, as IP addresses or CIDR ranges separated by commas. See [Client address](#client-address) | *none* |
 | `Subsonic:StreamWhileDownloading` | `STREAM_WHILE_DOWNLOADING` | Start playing a track that is not downloaded yet while it downloads, instead of once the whole file is downloaded and tagged. See [Stream while downloading](#stream-while-downloading) | `false` |
@@ -482,5 +483,6 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `DISABLE_LIBRARY_SCAN` | `Subsonic__DisableLibraryScan` | `Subsonic:DisableLibraryScan` |
 | `TRUSTED_PROXIES` | `Subsonic__TrustedProxies` | `Subsonic:TrustedProxies` |
 | `EXTERNAL_ADMINS_ONLY` | `Subsonic__ExternalAdminsOnly` | `Subsonic:ExternalAdminsOnly` |
+| `REUSE_LIBRARY_TRACKS` | `Subsonic__ReuseLibraryTracks` | `Subsonic:ReuseLibraryTracks` |
 
 The full mapping is defined in `docker-compose.yml`.

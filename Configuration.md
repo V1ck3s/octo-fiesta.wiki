@@ -19,6 +19,7 @@ Configuration can be done via:
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server. With Docker, `localhost` is the octo-fiesta container itself, so use the Navidrome container name or the host's IP address | *required* |
 | `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, or `SquidWTF` (deprecated) | `Deezer` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album | `false` |
+| `Subsonic:StarMode` | `STAR_MODE` | What starring a song or album from a streaming provider does. `Download` downloads it to the library. `DownloadAndFavorite` also adds it to the Subsonic server's favorites once the library scan has picked it up. Items already in the library are always added to the favorites | `Download` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
 | `Subsonic:StreamWhileDownloading` | `STREAM_WHILE_DOWNLOADING` | Start playing a track that is not downloaded yet while it downloads, instead of once the whole file is downloaded and tagged. See [Stream while downloading](#stream-while-downloading) | `false` |

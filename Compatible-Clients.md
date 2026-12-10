@@ -16,6 +16,8 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | [Subplayer](https://github.com/peguerosdc/subplayer) | Web | Lightweight web player |
 | [Aurial](https://github.com/shrimpza/aurial) | Web | Simple web-based player |
 | [NaviBeat](https://navibeat.app) | Windows, macOS, Linux |  |
+| [Navis](https://github.com/Porthorion/Navis) | Windows, macOS, Linux |  |
+| [Rufin](https://github.com/rufin-app/rufin) | Windows, macOS, Linux | Global search needs version 0.10.0 or later. Enable it in Appearance > Sidebar Items > Search |
 
 ### Android
 
@@ -24,6 +26,9 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on iOS) |
 | [Tempus](https://github.com/eddyizm/tempus) | Open-source Android client |
 | [Substreamer](https://substreamerapp.com/) | Feature-rich Android app |
+| [Yuzic](https://github.com/yuzicapp/yuzic) |  |
+| [Wavio](https://github.com/Joel-Mercier/wavio) |  |
+| [Navis](https://github.com/Porthorion/Navis) |  |
 | [NaviBeat](https://navibeat.app) |  |
 
 ### iOS
@@ -33,6 +38,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on Android) |
 | [Narjo](https://www.reddit.com/r/NarjoApp/) | Community-driven iOS client |
 | [BeatsX](https://apps.apple.com/app/beatsx-a-subsonic-client/id6740871790) | Modern iOS Subsonic client |
+| [Yuzic](https://github.com/yuzicapp/yuzic) |  |
 | [NaviBeat](https://navibeat.app) |  |
 
 ---
@@ -91,7 +97,7 @@ But may **not** appear in:
 
 ### Scrobbling
 
-Scrobbling (Last.fm, ListenBrainz) should be configured in your client, not in Navidrome, as octo-fiesta streams may not trigger Navidrome's scrobbling.
+octo-fiesta forwards scrobbles to Navidrome for tracks in your library, including streaming tracks once they are downloaded. A track that is not in the library yet, still downloading or played from the cache, has no Navidrome entry, so its scrobble is dropped. Configure scrobbling (Last.fm, ListenBrainz) in your client if every play has to count.
 
 ---
 

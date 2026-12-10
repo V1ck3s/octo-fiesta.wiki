@@ -242,3 +242,13 @@ For Docker:
 volumes:
   - ./downloads:/app/downloads
 ```
+
+The container runs as root by default, so the files it creates belong to root on the host. To have them owned by your own user, like the `PUID` and `PGID` variables of other images do, set `user` in `docker-compose.yml` with the IDs that `id -u` and `id -g` print:
+
+```yaml
+services:
+  octo-fiesta:
+    user: "1000:1000"
+```
+
+The host folders mounted on `/app/downloads` and `/config` must then be writable by that user. Everything octo-fiesta writes, such as the Tidal token store, has to stay on those volumes, which the default settings already do.

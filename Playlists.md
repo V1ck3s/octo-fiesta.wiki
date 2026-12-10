@@ -17,6 +17,10 @@ octo-fiesta supports discovering and downloading playlists from streaming provid
 3. **M3U Generation**: An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
 4. **Library Integration**: Downloaded tracks appear in your Navidrome library after a rescan
 
+### Searching by link
+
+A playlist whose name is too common to find can be found by pasting its link in the search box. The search then returns that playlist alone. Deezer links work, both `https://www.deezer.com/playlist/...` and the `https://link.deezer.com/s/...` links the app shares. Other providers can support their own links by implementing `GetPlaylistByUrlAsync` in their metadata service.
+
 ---
 
 ## Known Limitations

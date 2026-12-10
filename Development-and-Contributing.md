@@ -245,6 +245,7 @@ To add a new music streaming provider:
    public class NewProviderMetadataService : IMusicMetadataService
    {
        // Implement search, getSong, getAlbum, getArtist
+       // Optional: GetAlbumByBarcodeAsync, GetPlaylistByUrlAsync for pasted playlist links
    }
    
    // NewProviderDownloadService.cs

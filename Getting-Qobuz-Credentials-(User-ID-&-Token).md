@@ -65,6 +65,15 @@ QOBUZ_QUALITY=FLAC  # Optional: FLAC, FLAC_24_HIGH, FLAC_24_LOW, FLAC_16, MP3_32
 }
 ```
 
+### Token from another Qobuz app
+
+A user auth token only works with the app that issued it. The steps above give a token of the web player, whose App ID and secret octo-fiesta fetches on its own. If your token comes from another Qobuz app, such as the desktop or mobile one, also set that app's ID and secret:
+
+```env
+QOBUZ_APP_ID=your_app_id
+QOBUZ_APP_SECRET=your_app_secret
+```
+
 ## Step 4 - Verify Configuration
 
 When you start octo-fiesta, you should see a startup validation message:

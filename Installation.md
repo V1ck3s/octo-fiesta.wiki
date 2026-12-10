@@ -31,6 +31,7 @@ Configure your settings:
 
 ```bash
 # Navidrome/Subsonic server URL
+# localhost would be the octo-fiesta container itself, so use the Navidrome container name or the host IP
 SUBSONIC_URL=http://your-navidrome-server:4533
 
 # Path where downloaded songs will be stored on the host

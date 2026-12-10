@@ -16,7 +16,7 @@ Configuration can be done via:
 
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
-| `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server | *required* |
+| `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server. With Docker, `localhost` is the octo-fiesta container itself, so use the Navidrome container name or the host's IP address | *required* |
 | `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, or `SquidWTF` (deprecated) | `Deezer` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album | `false` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
@@ -156,6 +156,8 @@ See the [Getting Deezer Credentials (ARL Token)](Getting-Deezer-Credentials-(ARL
 | `Qobuz:UserAuthToken` | `QOBUZ_USER_AUTH_TOKEN` | Your Qobuz User Auth Token | *required if using Qobuz* |
 | `Qobuz:UserId` | `QOBUZ_USER_ID` | Your Qobuz User ID | *required if using Qobuz* |
 | `Qobuz:Quality` | `QOBUZ_QUALITY` | Preferred audio quality | *auto (highest available)* |
+| `Qobuz:AppId` | `QOBUZ_APP_ID` | App ID, only needed when the token was issued by another Qobuz app (desktop, mobile). Set it together with the secret | *fetched from the web player* |
+| `Qobuz:AppSecret` | `QOBUZ_APP_SECRET` | App secret matching `Qobuz:AppId` | *fetched from the web player* |
 
 ### Qobuz Quality Options
 

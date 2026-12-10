@@ -104,7 +104,8 @@ octo-fiesta embeds comprehensive metadata in downloaded files using ID3v2 (MP3) 
 | Tag | Description | Example |
 |-----|-------------|---------|
 | Title | Track title | `Enter Sandman` |
-| Artist | Track artist(s) | `Metallica` |
+| Artist | Track artist, every artist joined when there are several | `The Kid Laroi, Justin Bieber` |
+| Artists | Every track artist as a separate value, read by Navidrome and other players | `The Kid Laroi` / `Justin Bieber` |
 | Album | Album name | `Metallica` |
 | Album Artist | Primary album artist | `Metallica` |
 | Genre | Music genre | `Metal` |
@@ -138,6 +139,9 @@ octo-fiesta embeds comprehensive metadata in downloaded files using ID3v2 (MP3) 
 |-----|-------------|---------|
 | ISRC | International Standard Recording Code | `USEE10100057` |
 | Comment | Additional info (may include ISRC) | `ISRC: USEE10100057` |
+| Barcode | UPC or EAN of the album | `886449399895` |
+| MusicBrainz Track Id | MusicBrainz recording id, with `MUSICBRAINZ_LOOKUP=true` | `21d852bf-c5ab-4cfb-b1fb-9e8067f6de02` |
+| MusicBrainz Album Id | MusicBrainz release id, with `MUSICBRAINZ_LOOKUP=true` | `9edb549d-b9cd-47b8-8b33-523b0bf8e301` |
 
 ### Credits
 

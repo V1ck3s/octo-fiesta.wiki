@@ -24,6 +24,7 @@ Configuration can be done via:
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
 | `Subsonic:ReuseLibraryTracks` | `REUSE_LIBRARY_TRACKS` | Play a recording the library already holds on another album, such as a hit that is also on a compilation, instead of downloading it again. Set to `false` to download every album in full, at the cost of duplicate files | `true` |
 | `Subsonic:MetadataCacheMinutes` | `METADATA_CACHE_MINUTES` | Minutes the provider's searches, songs, albums, artists and playlists are kept in memory. Pages opened again load at once and the provider is asked far less often. Memory use stays under about 50 MB. `0` asks the provider every time | `10` |
+| `Subsonic:MusicBrainzLookup` | `MUSICBRAINZ_LOOKUP` | Look up each downloaded track on MusicBrainz, the recording by its ISRC and the release by its barcode, and write both ids in the tags. Scrobblers such as multi-scrobbler use them to find the cover on the Cover Art Archive. MusicBrainz allows one request per second, so each track takes about a second longer to be written. A track MusicBrainz does not know is written without them | `false` |
 | `Subsonic:ExternalAdminsOnly` | `EXTERNAL_ADMINS_ONLY` | Only Subsonic admins see and download music from the streaming provider. Other users get their library as if octo-fiesta were not there, with no search results, downloads or quality upgrades from the provider | `false` |
 | `Subsonic:TrustedProxies` | `TRUSTED_PROXIES` | Reverse proxies allowed to give the client address, as IP addresses or CIDR ranges separated by commas. See [Client address](#client-address) | *none* |
 | `Subsonic:StreamWhileDownloading` | `STREAM_WHILE_DOWNLOADING` | Start playing a track that is not downloaded yet while it downloads, instead of once the whole file is downloaded and tagged. See [Stream while downloading](#stream-while-downloading) | `false` |
@@ -486,5 +487,6 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `EXTERNAL_ADMINS_ONLY` | `Subsonic__ExternalAdminsOnly` | `Subsonic:ExternalAdminsOnly` |
 | `REUSE_LIBRARY_TRACKS` | `Subsonic__ReuseLibraryTracks` | `Subsonic:ReuseLibraryTracks` |
 | `METADATA_CACHE_MINUTES` | `Subsonic__MetadataCacheMinutes` | `Subsonic:MetadataCacheMinutes` |
+| `MUSICBRAINZ_LOOKUP` | `Subsonic__MusicBrainzLookup` | `Subsonic:MusicBrainzLookup` |
 
 The full mapping is defined in `docker-compose.yml`.

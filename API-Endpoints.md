@@ -140,6 +140,22 @@ GET /rest/stream?id=ext-qobuz-song-12345678&u=user&p=pass&v=1.16.1&c=myapp
 
 ---
 
+### `GET /rest/getPlaylist`
+
+**Description:** Get a playlist and its songs.
+
+**Enhancement:** An external playlist ID returns the provider playlist and its tracks. Other IDs are passed through to Navidrome.
+
+---
+
+### `GET /rest/createPlaylist` and `GET /rest/updatePlaylist`
+
+**Description:** Create a playlist, replace its songs, or add songs to it.
+
+**Enhancement:** External songs can be added like library songs. Those already downloaded are added right away. The others are downloaded in the background and added once the library scan has found them, so the client gets its answer at once and the song shows up in the playlist a little later. A restart of octo-fiesta in the meantime drops the songs still waiting.
+
+---
+
 ## Pass-through Endpoints
 
 All other Subsonic API endpoints are passed through to Navidrome unchanged:
@@ -149,9 +165,6 @@ All other Subsonic API endpoints are passed through to Navidrome unchanged:
 - `GET /rest/getMusicFolders`
 - `GET /rest/getIndexes`
 - `GET /rest/getPlaylists`
-- `GET /rest/getPlaylist`
-- `GET /rest/createPlaylist`
-- `GET /rest/updatePlaylist`
 - `GET /rest/deletePlaylist`
 - `GET /rest/getStarred`
 - `GET /rest/getRandomSongs`

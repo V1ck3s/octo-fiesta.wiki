@@ -30,6 +30,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 | [Wavio](https://github.com/Joel-Mercier/wavio) |  |
 | [Navis](https://github.com/Porthorion/Navis) |  |
 | [NaviBeat](https://navibeat.app) |  |
+| [Rufin](https://github.com/rufin-app/rufin) | Also available on desktop |
 
 ### iOS
 

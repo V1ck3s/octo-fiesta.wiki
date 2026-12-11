@@ -28,6 +28,8 @@ Configuration can be done via:
 | `Subsonic:ExternalAdminsOnly` | `EXTERNAL_ADMINS_ONLY` | Only Subsonic admins see and download music from the streaming provider. Other users get their library as if octo-fiesta were not there, with no search results, downloads or quality upgrades from the provider | `false` |
 | `Subsonic:TrustedProxies` | `TRUSTED_PROXIES` | Reverse proxies allowed to give the client address, as IP addresses or CIDR ranges separated by commas. See [Client address](#client-address) | *none* |
 | `Subsonic:StreamWhileDownloading` | `STREAM_WHILE_DOWNLOADING` | Start playing a track that is not downloaded yet while it downloads, instead of once the whole file is downloaded and tagged. See [Stream while downloading](#stream-while-downloading) | `false` |
+| `Subsonic:BackgroundDownloadPause` | `BACKGROUND_DOWNLOAD_PAUSE` | Seconds to wait between two background downloads, such as the rest of an album, a quality upgrade, a starred album or a playlist. Spreading them out lowers the risk of the provider flagging the account. The track being played never waits | `0` |
+| `Subsonic:BackgroundDownloadsPerHour` | `BACKGROUND_DOWNLOADS_PER_HOUR` | Most background downloads started in an hour, `0` for no limit. Once it is reached, the next ones wait. The track being played is not counted and never waits | `0` |
 | `Subsonic:StreamPrebufferSeconds` | `STREAM_PREBUFFER_SECONDS` | Seconds of audio downloaded before such a track starts playing, to avoid a stuttering beginning. `0` starts as soon as the first bytes arrive. Only used with `STREAM_WHILE_DOWNLOADING=true` | `3` |
 
 ### Stream while downloading

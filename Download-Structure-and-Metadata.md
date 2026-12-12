@@ -137,8 +137,7 @@ octo-fiesta embeds comprehensive metadata in downloaded files using ID3v2 (MP3) 
 
 | Tag | Description | Example |
 |-----|-------------|---------|
-| ISRC | International Standard Recording Code | `USEE10100057` |
-| Comment | Additional info (may include ISRC) | `ISRC: USEE10100057` |
+| ISRC | International Standard Recording Code, in the native tag of FLAC, MP3 and M4A files. Octo-fiesta also uses it to recognize a track in the library after a tagger has renamed or moved it | `USEE10100057` |
 | Barcode | UPC or EAN of the album | `886449399895` |
 | MusicBrainz Track Id | MusicBrainz recording id, with `MUSICBRAINZ_LOOKUP=true` | `21d852bf-c5ab-4cfb-b1fb-9e8067f6de02` |
 | MusicBrainz Album Id | MusicBrainz release id, with `MUSICBRAINZ_LOOKUP=true` | `9edb549d-b9cd-47b8-8b33-523b0bf8e301` |

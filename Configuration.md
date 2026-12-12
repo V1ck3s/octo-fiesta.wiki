@@ -249,6 +249,8 @@ Or in `appsettings.json`:
 
 If you want to keep using a community registry but the default one is down, override just the registry URL with `SQUIDWTF_INSTANCES_URL`.
 
+When all the playback accounts of a hifi-api instance are busy, it puts the track in a queue and answers that it will be ready later. octo-fiesta then waits for it, up to 3 minutes, and cancels the request if it takes longer.
+
 ### SquidWTF Quality Options
 
 **For Qobuz backend:**

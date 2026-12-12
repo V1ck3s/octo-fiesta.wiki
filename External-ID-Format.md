@@ -15,7 +15,7 @@ ext-{provider}-{type}-{id}
 | Component | Description | Values |
 |-----------|-------------|--------|
 | `ext` | Prefix indicating external content | Always `ext` |
-| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `tidal`, `yandex` |
+| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `tidal`, `yandex`, `applemusic` |
 | `{type}` | Content type | `song`, `album`, `artist`, `playlist` |
 | `{id}` | Provider-specific ID | Numeric or alphanumeric |
 
@@ -31,6 +31,7 @@ ext-{provider}-{type}-{id}
 | Qobuz | `ext-qobuz-song-54091881` |
 | Tidal | `ext-tidal-song-77712242` |
 | Yandex | `ext-yandex-song-12345678` |
+| Apple Music | `ext-applemusic-song-1440833098` |
 
 ### Albums
 
@@ -40,6 +41,7 @@ ext-{provider}-{type}-{id}
 | Qobuz | `ext-qobuz-album-abc123xyz` |
 | Tidal | `ext-tidal-album-77712233` |
 | Yandex | `ext-yandex-album-3456789` |
+| Apple Music | `ext-applemusic-album-1440833007` |
 
 ### Artists
 
@@ -49,6 +51,7 @@ ext-{provider}-{type}-{id}
 | Qobuz | `ext-qobuz-artist-123456` |
 | Tidal | `ext-tidal-artist-12345` |
 | Yandex | `ext-yandex-artist-789012` |
+| Apple Music | `ext-applemusic-artist-5468295` |
 
 ### Playlists
 
@@ -58,6 +61,7 @@ ext-{provider}-{type}-{id}
 | Qobuz | `ext-qobuz-playlist-456789` |
 | Tidal | `ext-tidal-playlist-1c5d01ed-4f05-40c4-bd28-0f73099e9648` |
 | Yandex | `ext-yandex-playlist-1023456789` |
+| Apple Music | `ext-applemusic-playlist-pl.f4d106fed2bd41149aaacabb233eb5eb` |
 
 Playlists are also addressed with the shorter `pl-{provider}-{externalId}` form used by the
 starring and M3U synchronisation code, for example `pl-tidal-1c5d01ed-4f05-40c4-bd28-0f73099e9648`.
@@ -125,6 +129,13 @@ The ids are the same through a self-hosted hifi-api instance.
 - **Albums:** Numeric (e.g., `3456789`)
 - **Artists:** Numeric (e.g., `789012`)
 - **Playlists:** Numeric (e.g., `1023456789`)
+
+### Apple Music
+
+- **Songs:** Numeric (e.g., `1440833098`)
+- **Albums:** Numeric (e.g., `1440833007`)
+- **Artists:** Numeric (e.g., `5468295`)
+- **Playlists:** Starting with `pl.` (e.g., `pl.f4d106fed2bd41149aaacabb233eb5eb`)
 
 ---
 

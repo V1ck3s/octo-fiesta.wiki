@@ -68,6 +68,7 @@ octo-fiesta/
 │   │   ├── QobuzSettings.cs
 │   │   ├── TidalSettings.cs
 │   │   ├── YandexSettings.cs
+│   │   ├── AppleMusicSettings.cs
 │   │   └── LyricsSettings.cs
 │   ├── Download/                          # Download-related models
 │   │   ├── DownloadInfo.cs
@@ -116,6 +117,11 @@ octo-fiesta/
 │   │   ├── YandexDownloadService.cs
 │   │   ├── YandexMetadataService.cs
 │   │   └── YandexStartupValidator.cs
+│   ├── AppleMusic/                        # Apple Music provider, through alacarte
+│   │   ├── AlacarteClient.cs              # alacarte's integration API
+│   │   ├── AppleMusicDownloadService.cs   # Moves alacarte's files into the library
+│   │   ├── AppleMusicMetadataService.cs
+│   │   └── AppleMusicStartupValidator.cs
 │   ├── Lyrics/                            # Synced lyrics (LRCLIB)
 │   ├── Local/                             # Local library
 │   │   ├── ILocalLibraryService.cs

@@ -1,6 +1,6 @@
 # Welcome to octo-fiesta Wiki
 
-**octo-fiesta** is a Subsonic API proxy server that transparently integrates multiple music streaming providers (Deezer, Qobuz, Tidal and Yandex Music) as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
+**octo-fiesta** is a Subsonic API proxy server that transparently integrates multiple music streaming providers (Deezer, Qobuz, Tidal, Yandex Music and Apple Music) as music sources. When a song is not available in your local Navidrome library, it is automatically fetched, downloaded, and served to your Subsonic-compatible client.
 
 ---
 
@@ -18,7 +18,7 @@
 
 ## Features
 
-- **Multi-Provider Architecture** - Pluggable music service system supporting Deezer, Qobuz, Tidal and Yandex Music
+- **Multi-Provider Architecture** - Pluggable music service system supporting Deezer, Qobuz, Tidal, Yandex Music and Apple Music
 - **Transparent Proxy** - Acts as middleware between Subsonic clients and your Navidrome server
 - **Seamless Integration** - Automatically searches and streams music from your configured provider
 - **Automatic Downloads** - Songs are downloaded on-the-fly and cached for future use
@@ -44,6 +44,7 @@
                         │  - Qobuz                     │
                         │  - Tidal                     │
                         │  - Yandex Music              │
+                        │  - Apple Music               │
                         └──────────────────────────────┘
 ```
 
@@ -66,6 +67,8 @@
 - **[Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token))** - How to obtain your Yandex OAuth token
 
 Tidal can also go through a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance, which needs no login, see [Configuration](Configuration#self-hosted-hifi-api-instance).
+
+Apple Music goes through a self-hosted [alacarte](https://github.com/norifm/alacarte) instance, which holds the Apple ID, see [Supported Music Providers](Supported-Music-Providers#apple-music).
 
 ### Technical Reference
 

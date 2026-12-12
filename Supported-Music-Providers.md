@@ -12,6 +12,7 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 | [Qobuz](#qobuz) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Tidal](#tidal) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
+| [Apple Music](#apple-music) | Through alacarte | ALAC 24-bit/192kHz | Yes | Yes |
 
 ---
 
@@ -212,6 +213,44 @@ YANDEX_QUALITY=FLAC
 ### Getting Credentials
 
 See [Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token)) for detailed instructions.
+
+---
+
+## Apple Music
+
+[Apple Music](https://music.apple.com/) has one of the largest catalogs, with ALAC up to 24-bit/192kHz. Its songs are protected by FairPlay, so octo-fiesta reaches it through a self-hosted [alacarte](https://github.com/norifm/alacarte) instance, which holds the Apple Music account and decrypts the files with its FairPlay wrapper.
+
+### Advantages
+
+- **Large catalog** - The whole Apple Music catalog, curated playlists included
+- **Hi-Res lossless** - ALAC up to 24-bit/192kHz, saved as FLAC by default
+- **Playlist support** - Search Apple Music playlists, or paste a music.apple.com playlist link
+
+### Limitations
+
+- **Needs alacarte** - alacarte runs next to octo-fiesta, with its wrapper container signed in to an Apple ID that has a paid subscription. The wrapper is `linux/amd64` only
+- **Shared folder** - octo-fiesta must see alacarte's music folder
+- **Format set in alacarte** - FLAC, ALAC, AAC or Dolby Atmos is chosen in alacarte's settings, so octo-fiesta does not upgrade the quality of these files
+- **One download at a time** - alacarte runs its downloads one after the other, and Apple throttles large batches
+
+### How it works
+
+alacarte answers the searches and the catalog pages. When a song is played, octo-fiesta asks alacarte to download it. alacarte saves it in its own music folder, and octo-fiesta moves the file from there into its own library, with its folder layout and tags, like any other provider. The file is then gone from alacarte's folder, so that folder must not be one your Subsonic server scans, or the song would show twice for a moment.
+
+### Configuration
+
+1. Run alacarte and sign in to your Apple ID in its Settings.
+2. In alacarte, open Settings → Integrations, turn on the octo-fiesta integration and copy its token.
+3. Mount alacarte's music folder in octo-fiesta. With both in the same Compose file, the host folder alacarte writes to also goes in octo-fiesta's `volumes`, for example `- ./alacarte/music:/alacarte-music`.
+
+```env
+MUSIC_SERVICE=AppleMusic
+APPLE_MUSIC_ALACARTE_URL=http://alacarte-web:7373
+APPLE_MUSIC_API_TOKEN=token_from_alacarte
+APPLE_MUSIC_ALACARTE_MUSIC_PATH=/alacarte-music
+```
+
+octo-fiesta needs to be allowed to delete files in alacarte's folder. When alacarte runs with `PUID` and `PGID`, give octo-fiesta the same user, otherwise the files stay behind in alacarte's folder after being copied.
 
 ---
 

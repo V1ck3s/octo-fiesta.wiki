@@ -6,13 +6,13 @@ This page explains how playlists work in octo-fiesta and their limitations.
 
 ## Overview
 
-octo-fiesta supports discovering and downloading playlists from streaming providers (Deezer, Qobuz, Tidal and Yandex). However, due to Subsonic API limitations, the way playlists are displayed and accessed differs from local playlists.
+octo-fiesta supports discovering and downloading playlists from streaming providers (Deezer, Qobuz, Tidal, Yandex and Apple Music). However, due to Subsonic API limitations, the way playlists are displayed and accessed differs from local playlists.
 
 ---
 
 ## How It Works
 
-1. **Search**: Use global search in your Subsonic client to find playlists from Deezer, Qobuz, Tidal, or Yandex
+1. **Search**: Use global search in your Subsonic client to find playlists from Deezer, Qobuz, Tidal, Yandex or Apple Music
 2. **Star to Download**: When you "star" (favorite) an external playlist, octo-fiesta automatically downloads all tracks
 3. **M3U Generation**: An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
 4. **Library Integration**: Downloaded tracks appear in your Navidrome library after a rescan

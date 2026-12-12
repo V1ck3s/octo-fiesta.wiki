@@ -17,7 +17,7 @@ Configuration can be done via:
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server. With Docker, `localhost` is the octo-fiesta container itself, so use the Navidrome container name or the host's IP address | *required* |
-| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal` or `Yandex` | `Deezer` |
+| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex` or `AppleMusic` | `Deezer` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album. The new file takes the folder and name of the old one, only its extension may change, and keeps its tags, so a library sorted or retagged with Picard or beets stays as it is. The old file is kept if the provider has nothing better or if the new one differs in length by more than 5 seconds | `false` |
 | `Subsonic:StarMode` | `STAR_MODE` | What starring a song or album from a streaming provider does. `Download` downloads it to the library. `DownloadAndFavorite` also adds it to the Subsonic server's favorites once the library scan has picked it up. Items already in the library are always added to the favorites | `Download` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
@@ -104,7 +104,7 @@ FOLDER_TEMPLATE={artistLetter}/{artist}/{album}/{track} - {title}
 
 #### Per-provider download path
 
-Every provider downloads into `Library:DownloadPath`. Declaring `<Provider>:DownloadPath` sends one of them to a directory of its own while the others keep using the shared one. The accepted provider names are `Deezer`, `Qobuz`, `Tidal` and `Yandex`.
+Every provider downloads into `Library:DownloadPath`. Declaring `<Provider>:DownloadPath` sends one of them to a directory of its own while the others keep using the shared one. The accepted provider names are `Deezer`, `Qobuz`, `Tidal`, `Yandex` and `AppleMusic`.
 
 ```bash
 # Deezer writes to its own folder, every other provider keeps the shared path
@@ -130,7 +130,7 @@ One thing to keep in mind. Your music server has to index the extra directory, o
 
 **How external playlists work:**
 
-1. Search for playlists from Deezer, Qobuz, Tidal, or Yandex using the global search in your Subsonic client
+1. Search for playlists from Deezer, Qobuz, Tidal, Yandex or Apple Music using the global search in your Subsonic client
 2. When you "star" (favorite) a playlist, octo-fiesta automatically downloads all tracks
 3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
 4. Individual tracks are added to the M3U as they are played or downloaded
@@ -293,6 +293,20 @@ If not specified or unavailable, the highest available quality is used.
 
 ---
 
+## Apple Music Settings
+
+Apple Music goes through a self-hosted [alacarte](https://github.com/norifm/alacarte) instance. See [Supported Music Providers](Supported-Music-Providers#apple-music) for how the two work together.
+
+| Setting | `.env` Variable | Description | Default |
+|---------|-----------------|-------------|---------|
+| `AppleMusic:AlacarteUrl` | `APPLE_MUSIC_ALACARTE_URL` | Address of alacarte, e.g. `http://alacarte-web:7373` | *required* |
+| `AppleMusic:ApiToken` | `APPLE_MUSIC_API_TOKEN` | Token of alacarte's octo-fiesta integration, shown in its Settings → Integrations | *required* |
+| `AppleMusic:AlacarteMusicPath` | `APPLE_MUSIC_ALACARTE_MUSIC_PATH` | Where alacarte's music folder is mounted in octo-fiesta. Each download moves from there into octo-fiesta's library | *required* |
+
+The format of the files is set in alacarte's own settings.
+
+---
+
 ## Configuration Examples
 
 ### Docker with Qobuz
@@ -349,6 +363,26 @@ DOWNLOAD_PATH=./downloads
 MUSIC_SERVICE=Yandex
 YANDEX_OAUTH_TOKEN=your_token_here
 YANDEX_QUALITY=FLAC
+```
+
+### Docker with Apple Music
+
+`.env` file:
+
+```env
+SUBSONIC_URL=http://navidrome:4533
+DOWNLOAD_PATH=./downloads
+MUSIC_SERVICE=AppleMusic
+APPLE_MUSIC_ALACARTE_URL=http://alacarte-web:7373
+APPLE_MUSIC_API_TOKEN=token_from_alacarte
+APPLE_MUSIC_ALACARTE_MUSIC_PATH=/alacarte-music
+```
+
+And in `docker-compose.yml`, alacarte's music folder among octo-fiesta's volumes:
+
+```yaml
+    volumes:
+      - ./alacarte/music:/alacarte-music
 ```
 
 ### appsettings.json (full example)
@@ -410,6 +444,9 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `TIDAL_HIFI_API_URL` | `Tidal__HifiApiUrl` | `Tidal:HifiApiUrl` |
 | `YANDEX_OAUTH_TOKEN` | `Yandex__OAuthToken` | `Yandex:OAuthToken` |
 | `YANDEX_LANGUAGE` | `Yandex__Language` | `Yandex:Language` |
+| `APPLE_MUSIC_ALACARTE_URL` | `AppleMusic__AlacarteUrl` | `AppleMusic:AlacarteUrl` |
+| `APPLE_MUSIC_API_TOKEN` | `AppleMusic__ApiToken` | `AppleMusic:ApiToken` |
+| `APPLE_MUSIC_ALACARTE_MUSIC_PATH` | `AppleMusic__AlacarteMusicPath` | `AppleMusic:AlacarteMusicPath` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |
 | `DISABLE_LIBRARY_SCAN` | `Subsonic__DisableLibraryScan` | `Subsonic:DisableLibraryScan` |
 | `TRUSTED_PROXIES` | `Subsonic__TrustedProxies` | `Subsonic:TrustedProxies` |

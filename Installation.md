@@ -10,6 +10,7 @@ This guide covers all installation methods for octo-fiesta.
   - **Qobuz**: User ID + User Auth Token from browser localStorage ([see guide](Getting-Qobuz-Credentials-(User-ID-&-Token)))
   - **Tidal**: OAuth device login, no token to copy ([see guide](Getting-Tidal-Credentials-(OAuth-Tokens))), or the address of a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance
   - **Yandex Music**: OAuth token ([see guide](Getting-Yandex-Credentials-(OAuth-Token)))
+  - **Apple Music**: a running [alacarte](https://github.com/norifm/alacarte) instance signed in to your Apple ID, and the token of its octo-fiesta integration ([see details](Supported-Music-Providers#apple-music))
 - Docker and Docker Compose (recommended) **or** [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for manual installation
 
 ---
@@ -36,7 +37,7 @@ SUBSONIC_URL=http://your-navidrome-server:4533
 # Path where downloaded songs will be stored on the host
 DOWNLOAD_PATH=./downloads
 
-# Music service provider (Deezer, Qobuz, Tidal or Yandex)
+# Music service provider (Deezer, Qobuz, Tidal, Yandex or AppleMusic)
 MUSIC_SERVICE=Deezer
 
 # === External Playlists (optional) ===
@@ -65,6 +66,12 @@ TIDAL_QUALITY=LOSSLESS  # HI_RES_LOSSLESS, LOSSLESS, HIGH, LOW
 # === Yandex Configuration (if using Yandex) ===
 YANDEX_OAUTH_TOKEN=your-yandex-oauth-token
 YANDEX_QUALITY=FLAC  # FLAC, MP3_320, AAC_256, AAC_192, MP3_192, AAC_64
+
+# === Apple Music Configuration (if using AppleMusic) ===
+# alacarte's music folder must also be mounted in octo-fiesta, at the path below
+APPLE_MUSIC_ALACARTE_URL=http://alacarte-web:7373
+APPLE_MUSIC_API_TOKEN=token-from-alacarte-integrations
+APPLE_MUSIC_ALACARTE_MUSIC_PATH=/alacarte-music
 ```
 
 See the [Configuration](Configuration) page for detailed explanations of all settings.

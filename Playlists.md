@@ -6,7 +6,7 @@ This page explains how playlists work in octo-fiesta and their limitations.
 
 ## Overview
 
-octo-fiesta supports discovering and downloading playlists from streaming providers (Deezer, Qobuz, Tidal, Yandex, and the SquidWTF Tidal backend). However, due to Subsonic API limitations, the way playlists are displayed and accessed differs from local playlists.
+octo-fiesta supports discovering and downloading playlists from streaming providers (Deezer, Qobuz, Tidal and Yandex). However, due to Subsonic API limitations, the way playlists are displayed and accessed differs from local playlists.
 
 ---
 
@@ -44,10 +44,6 @@ Most Subsonic clients cache the playlist list from the `getPlaylists` API call a
 - Playlist filters
 
 **Workaround**: Always use global search to find and access streaming provider playlists.
-
-### SquidWTF Provider
-
-The SquidWTF provider supports playlists only with the **Tidal backend**. The **Qobuz** backend does not, due to API limitations. If you need playlist functionality, use Deezer, Qobuz, Tidal, or Yandex directly with your own credentials.
 
 ---
 

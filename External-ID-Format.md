@@ -15,7 +15,7 @@ ext-{provider}-{type}-{id}
 | Component | Description | Values |
 |-----------|-------------|--------|
 | `ext` | Prefix indicating external content | Always `ext` |
-| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `squidwtf`, `tidal`, `yandex` |
+| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `tidal`, `yandex` |
 | `{type}` | Content type | `song`, `album`, `artist`, `playlist` |
 | `{id}` | Provider-specific ID | Numeric or alphanumeric |
 
@@ -29,7 +29,6 @@ ext-{provider}-{type}-{id}
 |----------|------------|
 | Deezer | `ext-deezer-song-123456789` |
 | Qobuz | `ext-qobuz-song-54091881` |
-| SquidWTF | `ext-squidwtf-song-54091881` |
 | Tidal | `ext-tidal-song-77712242` |
 | Yandex | `ext-yandex-song-12345678` |
 
@@ -39,7 +38,6 @@ ext-{provider}-{type}-{id}
 |----------|------------|
 | Deezer | `ext-deezer-album-789012` |
 | Qobuz | `ext-qobuz-album-abc123xyz` |
-| SquidWTF | `ext-squidwtf-album-456789` |
 | Tidal | `ext-tidal-album-77712233` |
 | Yandex | `ext-yandex-album-3456789` |
 
@@ -49,7 +47,6 @@ ext-{provider}-{type}-{id}
 |----------|------------|
 | Deezer | `ext-deezer-artist-259` |
 | Qobuz | `ext-qobuz-artist-123456` |
-| SquidWTF | `ext-squidwtf-artist-38324` |
 | Tidal | `ext-tidal-artist-12345` |
 | Yandex | `ext-yandex-artist-789012` |
 
@@ -113,20 +110,14 @@ Each streaming provider uses different ID formats internally:
 - **Artists:** Numeric (e.g., `123456`)
 - **Playlists:** Numeric (e.g., `456789`)
 
-### SquidWTF
-
-SquidWTF uses the same ID format as its backend:
-- **Qobuz backend:** Same as Qobuz IDs
-- **Tidal backend:** Numeric IDs
-
-All SquidWTF content uses the `squidwtf` provider identifier in external IDs.
-
 ### Tidal
 
 - **Songs:** Numeric (e.g., `77712242`)
 - **Albums:** Numeric (e.g., `77712233`)
 - **Artists:** Numeric (e.g., `12345`)
 - **Playlists:** UUID (e.g., `1c5d01ed-4f05-40c4-bd28-0f73099e9648`)
+
+The ids are the same through a self-hosted hifi-api instance.
 
 ### Yandex
 
@@ -149,7 +140,7 @@ curl "http://localhost:5274/rest/stream?id=ext-deezer-song-123456&u=user&p=pass&
 curl "http://localhost:5274/rest/getAlbum?id=ext-qobuz-album-abc123&u=user&p=pass&v=1.16.1&c=myapp"
 
 # Get cover art for external content
-curl "http://localhost:5274/rest/getCoverArt?id=ext-squidwtf-album-456789&u=user&p=pass&v=1.16.1&c=myapp"
+curl "http://localhost:5274/rest/getCoverArt?id=ext-tidal-album-77712233&u=user&p=pass&v=1.16.1&c=myapp"
 ```
 
 ---

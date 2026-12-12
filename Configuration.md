@@ -17,7 +17,7 @@ Configuration can be done via:
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server. With Docker, `localhost` is the octo-fiesta container itself, so use the Navidrome container name or the host's IP address | *required* |
-| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, or `SquidWTF` (deprecated) | `Deezer` |
+| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal` or `Yandex` | `Deezer` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album. The new file takes the folder and name of the old one, only its extension may change, and keeps its tags, so a library sorted or retagged with Picard or beets stays as it is. The old file is kept if the provider has nothing better or if the new one differs in length by more than 5 seconds | `false` |
 | `Subsonic:StarMode` | `STAR_MODE` | What starring a song or album from a streaming provider does. `Download` downloads it to the library. `DownloadAndFavorite` also adds it to the Subsonic server's favorites once the library scan has picked it up. Items already in the library are always added to the favorites | `Download` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
@@ -104,14 +104,14 @@ FOLDER_TEMPLATE={artistLetter}/{artist}/{album}/{track} - {title}
 
 #### Per-provider download path
 
-Every provider downloads into `Library:DownloadPath`. Declaring `<Provider>:DownloadPath` sends one of them to a directory of its own while the others keep using the shared one. The accepted provider names are `Deezer`, `Qobuz`, `Tidal`, `Yandex` and `SquidWTF`.
+Every provider downloads into `Library:DownloadPath`. Declaring `<Provider>:DownloadPath` sends one of them to a directory of its own while the others keep using the shared one. The accepted provider names are `Deezer`, `Qobuz`, `Tidal` and `Yandex`.
 
 ```bash
 # Deezer writes to its own folder, every other provider keeps the shared path
 Deezer__DownloadPath=/music/deezer
 ```
 
-Under Docker the value is the path inside the container, so it needs a volume of its own. The `.env` variables are `DEEZER_DOWNLOAD_PATH`, `QOBUZ_DOWNLOAD_PATH`, `TIDAL_DOWNLOAD_PATH`, `YANDEX_DOWNLOAD_PATH` and `SQUIDWTF_DOWNLOAD_PATH`, and `docker-compose.yml` ships a commented example of the volume to add. A variable left empty counts as not set.
+Under Docker the value is the path inside the container, so it needs a volume of its own. The `.env` variables are `DEEZER_DOWNLOAD_PATH`, `QOBUZ_DOWNLOAD_PATH`, `TIDAL_DOWNLOAD_PATH` and `YANDEX_DOWNLOAD_PATH`, and `docker-compose.yml` ships a commented example of the volume to add. A variable left empty counts as not set.
 
 ```yaml
     volumes:
@@ -137,7 +137,7 @@ One thing to keep in mind. Your music server has to index the extra directory, o
 
 See [Playlists](Playlists) for more details and known limitations.
 
-> **Note**: Due to client-side filtering, playlists from streaming providers may not appear in the "Playlists" tab of some clients, but will show up in global search results. SquidWTF with Qobuz backend does not support playlists due to API limitations (Tidal backend supports playlists).
+> **Note**: Due to client-side filtering, playlists from streaming providers may not appear in the "Playlists" tab of some clients, but will show up in global search results.
 
 ---
 
@@ -193,89 +193,9 @@ See the [Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-
 
 ---
 
-## SquidWTF Settings
-
-> **⚠️ Deprecated.** The upstream squid.wtf music services are down. `qobuz.squid.wtf` no longer resolves, and the public Tidal instances only serve search results and 30-second previews. The Amazon Music and Deemix backends have been removed. The provider is kept for users running a self-hosted Tidal instance and may be removed in a future release.
-
-SquidWTF is a third-party service that provided access to Qobuz and Tidal catalogs without requiring personal credentials.
-
-| Setting | `.env` Variable | Description | Default |
-|---------|-----------------|-------------|---------|
-| `SquidWTF:Source` | `SQUIDWTF_SOURCE` | Backend to use: `Qobuz` or `Tidal` | `Qobuz` |
-| `SquidWTF:Quality` | `SQUIDWTF_QUALITY` | Preferred audio quality | *auto (highest available)* |
-| `SquidWTF:InstanceTimeoutSeconds` | `SQUIDWTF_INSTANCE_TIMEOUT` | Timeout in seconds before switching to next instance (Tidal only) | `5` |
-| `SquidWTF:Instances` | `SQUIDWTF_INSTANCE` | Force a specific Tidal API instance URL (e.g. a self-hosted hifi-api). Disables the remote instances list | *unset* |
-| `SquidWTF:InstancesUrl` | `SQUIDWTF_INSTANCES_URL` | Override URL of the remote `instances.json` registry (ignored if a custom instance is set) | `https://tidal-uptime.geeked.wtf/` |
-| `SquidWTF:QobuzBaseUrl` | `SQUIDWTF_QOBUZ_BASE_URL` | Override base URL of the Qobuz backend (e.g. a self-hosted qobuz-dl instance). Useful when the public instance is rate-limited or CAPTCHA-walled (Qobuz only) | `https://qobuz.squid.wtf` |
-
-### Instance Failover (Tidal only)
-
-When using the Tidal backend, octo-fiesta automatically loads a list of available API instances from a remote source. If the current instance doesn't respond within the configured timeout, it automatically switches to the next available instance. This ensures high availability even when some instances are slow or unavailable.
-
-- The working instance is remembered for the lifetime of the application
-- If an instance becomes slow again, it will automatically switch to another one
-- Instance list is fetched at startup from the community-maintained registry
-
-#### Using a self-hosted or custom hifi-api instance
-
-If you run your own hifi-api instance (or want to pin a specific one), set `SQUIDWTF_INSTANCE` to its URL. This disables the remote registry lookup entirely — only the URL(s) you provide are used.
-
-```env
-# .env — single self-hosted instance
-SQUIDWTF_SOURCE=Tidal
-SQUIDWTF_INSTANCE=https://hifi-api.mydomain.com
-```
-
-For **multiple custom instances** (primary + backups for failover), use the direct ASP.NET Core format instead of `.env` aliases:
-
-```yaml
-# docker-compose.yml override
-environment:
-  - SquidWTF__Instances__0=https://hifi-api.mydomain.com
-  - SquidWTF__Instances__1=https://hifi-api.backup.com
-```
-
-Or in `appsettings.json`:
-
-```json
-"SquidWTF": {
-  "Source": "Tidal",
-  "Instances": [
-    "https://hifi-api.mydomain.com",
-    "https://hifi-api.backup.com"
-  ]
-}
-```
-
-If you want to keep using a community registry but the default one is down, override just the registry URL with `SQUIDWTF_INSTANCES_URL`.
-
-When all the playback accounts of a hifi-api instance are busy, it puts the track in a queue and answers that it will be ready later. octo-fiesta then waits for it, up to 3 minutes, and cancels the request if it takes longer.
-
-### SquidWTF Quality Options
-
-**For Qobuz backend:**
-
-| Value | Description |
-|-------|-------------|
-| `27` | FLAC 24-bit/192kHz |
-| `7` | FLAC 24-bit/96kHz |
-| `6` | FLAC 16-bit/44kHz |
-| `5` | MP3 320 kbps |
-
-**For Tidal backend:**
-
-| Value | Description |
-|-------|-------------|
-| `HI_RES_LOSSLESS` | FLAC 24-bit/192kHz |
-| `LOSSLESS` | FLAC 16-bit/44kHz |
-| `HIGH` | AAC 320 kbps |
-| `LOW` | AAC 96 kbps |
-
----
-
 ## Tidal Settings
 
-Tidal uses an OAuth device authorization flow, so there is no token to copy from a browser. Run `--tidal-login` once and the tokens are written to the token store. See [Getting Tidal Credentials (OAuth Tokens)](Getting-Tidal-Credentials-(OAuth-Tokens)) for the full procedure.
+Tidal uses an OAuth device authorization flow, so there is no token to copy from a browser. Run `--tidal-login` once and the tokens are written to the token store. A [self-hosted hifi-api instance](#self-hosted-hifi-api-instance) needs no login at all. See [Getting Tidal Credentials (OAuth Tokens)](Getting-Tidal-Credentials-(OAuth-Tokens)) for the full procedure.
 
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
@@ -287,6 +207,22 @@ Tidal uses an OAuth device authorization flow, so there is no token to copy from
 | `Tidal:RefreshToken` | `TIDAL_REFRESH_TOKEN` | Refresh token obtained elsewhere, takes precedence over the token store | *optional* |
 | `Tidal:UserId` | `TIDAL_USER_ID` | Tidal user ID, resolved from the session when empty | *optional* |
 | `Tidal:CountryCode` | `TIDAL_COUNTRY_CODE` | Country code driving catalogue availability, resolved from the account when empty | *optional* |
+| `Tidal:HifiApiUrl` | `TIDAL_HIFI_API_URL` | Address of a self-hosted hifi-api instance. When set, every call goes through it and the token settings are ignored | *unset* |
+
+### Self-hosted hifi-api Instance
+
+[hifi-api](https://github.com/binimum/hifi-api) is a small server that holds one or more Tidal accounts and serves Tidal's catalogue and streams. If you run one, octo-fiesta can go through it instead of logging in with its own account. Set its address and leave the token settings empty.
+
+```env
+MUSIC_SERVICE=Tidal
+TIDAL_HIFI_API_URL=http://hifi-api:8000
+```
+
+Everything else works as with your own account, `TIDAL_QUALITY` included. The country the catalogue is read from is the one the instance is configured with.
+
+When all the playback accounts of the instance are busy, it puts the track in a queue and answers that it will be ready later. octo-fiesta then waits for it, up to 3 minutes, and cancels the request if it takes longer.
+
+This mode replaces the former SquidWTF provider. An old configuration with `MUSIC_SERVICE=SquidWTF` stops at startup with a message naming these two settings. Tracks downloaded through SquidWTF's Tidal source stay linked to their files.
 
 ### Tidal Client
 
@@ -440,14 +376,6 @@ YANDEX_QUALITY=FLAC
     "ArlFallback": "",
     "Quality": "FLAC"
   },
-  "SquidWTF": {
-    "Source": "Qobuz",
-    "Quality": "27",
-    "Country": "US",
-    "InstanceTimeoutSeconds": 5,
-    "Instances": null,
-    "InstancesUrl": null
-  },
   "Tidal": {
     "TokenStore": "/config/tidal-tokens.json",
     "Quality": "LOSSLESS"
@@ -476,13 +404,10 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `DOWNLOAD_PATH` | `Library__DownloadPath` | `Library:DownloadPath` |
 | `DEEZER_DOWNLOAD_PATH` | `Deezer__DownloadPath` | `Deezer:DownloadPath` |
 | `DEEZER_ARL` | `Deezer__Arl` | `Deezer:Arl` |
-| `SQUIDWTF_SOURCE` | `SquidWTF__Source` | `SquidWTF:Source` |
-| `SQUIDWTF_INSTANCE` | `SquidWTF__Instances__0` | `SquidWTF:Instances[0]` |
-| `SQUIDWTF_INSTANCES_URL` | `SquidWTF__InstancesUrl` | `SquidWTF:InstancesUrl` |
-| *(no alias)* | `SquidWTF__Country` | `SquidWTF:Country` |
 | `TIDAL_TOKEN_STORE` | `Tidal__TokenStore` | `Tidal:TokenStore` |
 | `TIDAL_QUALITY` | `Tidal__Quality` | `Tidal:Quality` |
 | `TIDAL_REFRESH_TOKEN` | `Tidal__RefreshToken` | `Tidal:RefreshToken` |
+| `TIDAL_HIFI_API_URL` | `Tidal__HifiApiUrl` | `Tidal:HifiApiUrl` |
 | `YANDEX_OAUTH_TOKEN` | `Yandex__OAuthToken` | `Yandex:OAuthToken` |
 | `YANDEX_LANGUAGE` | `Yandex__Language` | `Yandex:Language` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |

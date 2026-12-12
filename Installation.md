@@ -5,12 +5,11 @@ This guide covers all installation methods for octo-fiesta.
 ## Requirements
 
 - A running Subsonic-compatible server (developed and tested with [Navidrome](https://www.navidrome.org/))
-- Credentials for at least one music provider (or use SquidWTF which requires no credentials):
+- Credentials for at least one music provider:
   - **Deezer**: ARL token from browser cookies ([see guide](Getting-Deezer-Credentials-(ARL-Token)))
   - **Qobuz**: User ID + User Auth Token from browser localStorage ([see guide](Getting-Qobuz-Credentials-(User-ID-&-Token)))
-  - **Tidal**: OAuth device login, no token to copy ([see guide](Getting-Tidal-Credentials-(OAuth-Tokens)))
+  - **Tidal**: OAuth device login, no token to copy ([see guide](Getting-Tidal-Credentials-(OAuth-Tokens))), or the address of a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance
   - **Yandex Music**: OAuth token ([see guide](Getting-Yandex-Credentials-(OAuth-Token)))
-  - **SquidWTF** (deprecated, upstream services down): No credentials needed
 - Docker and Docker Compose (recommended) **or** [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for manual installation
 
 ---
@@ -37,7 +36,7 @@ SUBSONIC_URL=http://your-navidrome-server:4533
 # Path where downloaded songs will be stored on the host
 DOWNLOAD_PATH=./downloads
 
-# Music service provider (Deezer, Qobuz, Tidal, Yandex, or SquidWTF (deprecated))
+# Music service provider (Deezer, Qobuz, Tidal or Yandex)
 MUSIC_SERVICE=Deezer
 
 # === External Playlists (optional) ===
@@ -46,17 +45,6 @@ PLAYLISTS_DIRECTORY=playlists    # Directory name for M3U files (default: playli
 
 # === Folder Template (optional) ===
 # FOLDER_TEMPLATE={artist}/[{year}] {album} ({quality})/{track} - {title}
-
-# === SquidWTF Configuration (deprecated, upstream services down) ===
-SQUIDWTF_SOURCE=Qobuz         # Backend: Qobuz or Tidal (default: Qobuz)
-SQUIDWTF_QUALITY=27           # Qobuz: 27/7/6/5, Tidal: HI_RES_LOSSLESS/LOSSLESS
-# Optional — force a specific Tidal API instance (self-hosted hifi-api).
-# When set, the remote instance registry is NOT fetched.
-# SQUIDWTF_INSTANCE=https://hifi-api.mydomain.com
-# Optional — override the URL of the remote instances.json registry.
-# SQUIDWTF_INSTANCES_URL=https://tidal-uptime.geeked.wtf/
-# Optional — override the base URL of the Qobuz backend (self-hosted qobuz-dl).
-# SQUIDWTF_QOBUZ_BASE_URL=https://qobuz.mydomain.com
 
 # === Qobuz Configuration (if using Qobuz) ===
 QOBUZ_USER_AUTH_TOKEN=your-qobuz-token
@@ -71,6 +59,8 @@ DEEZER_QUALITY=FLAC  # FLAC, MP3_320, MP3_128
 # Tokens come from the device login, run once: docker compose run --rm octo-fiesta --tidal-login
 TIDAL_TOKEN_STORE=/config/tidal-tokens.json
 TIDAL_QUALITY=LOSSLESS  # HI_RES_LOSSLESS, LOSSLESS, HIGH, LOW
+# Or go through a self-hosted hifi-api instance, which needs no login
+# TIDAL_HIFI_API_URL=http://hifi-api:8000
 
 # === Yandex Configuration (if using Yandex) ===
 YANDEX_OAUTH_TOKEN=your-yandex-oauth-token

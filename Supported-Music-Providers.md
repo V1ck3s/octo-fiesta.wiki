@@ -12,50 +12,6 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 | [Qobuz](#qobuz) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Tidal](#tidal) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
-| [SquidWTF](#squidwtf) (deprecated) | No | FLAC 24-bit | Yes | Tidal backend only |
-
----
-
-## SquidWTF
-
-> **⚠️ Deprecated.** The upstream squid.wtf music services are down. `qobuz.squid.wtf` no longer resolves, and the public Tidal instances only serve search results and 30-second previews. The Amazon Music and Deemix backends have been removed from octo-fiesta. The provider is kept for users running a self-hosted Tidal instance and may be removed in a future release. Use [Deezer](#deezer) (the current default) or the native [Tidal](#tidal) provider instead, which streams from your own account.
-
-[SquidWTF](https://squid.wtf/) is a third-party service that provided access to Qobuz and Tidal catalogs without requiring personal credentials.
-
-### Limitations
-
-- **Upstream services down** - See the deprecation notice above
-- **Third-party dependency** - Relies on an external service
-- **Playlists on Tidal only** - SquidWTF supports playlist search only with the Tidal backend
-- **No personal library** - Cannot access your personal Qobuz/Tidal favorites
-
-### Configuration
-
-```env
-MUSIC_SERVICE=SquidWTF
-SQUIDWTF_SOURCE=Qobuz  # or Tidal
-SQUIDWTF_QUALITY=27    # See quality options below
-```
-
-### Quality Options
-
-**Qobuz backend:**
-
-| Value | Format | Description |
-|-------|--------|-------------|
-| `27` | FLAC | 24-bit Hi-Res (up to 192kHz) |
-| `7` | FLAC | 16-bit CD quality (44.1kHz) |
-| `6` | MP3 | 320 kbps |
-| `5` | MP3 | 128 kbps |
-
-**Tidal backend:**
-
-| Value | Format | Description |
-|-------|--------|-------------|
-| `HI_RES_LOSSLESS` | FLAC | Hi-Res lossless |
-| `LOSSLESS` | FLAC | CD quality lossless |
-| `HIGH` | AAC | 320 kbps |
-| `LOW` | AAC | 96 kbps |
 
 ---
 
@@ -156,7 +112,7 @@ This is useful for:
 
 ## Tidal
 
-[Tidal](https://tidal.com/) is a streaming service with a large Hi-Res catalog. This provider talks to Tidal's own API with your account, so what you can download is decided by your subscription rather than by a third party.
+[Tidal](https://tidal.com/) is a streaming service with a large Hi-Res catalog. This provider talks to Tidal's own API with your account, so what you can download is decided by your subscription rather than by a third party. It can also go through a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance that holds the accounts, see below.
 
 ### Advantages
 
@@ -188,6 +144,17 @@ docker compose run --rm octo-fiesta --tidal-login
 ```
 
 Keep the token store on a mounted volume. Access tokens are short-lived and renewed automatically, but a token store that is lost or read-only means logging in again.
+
+### Through a self-hosted hifi-api instance
+
+If you run a [hifi-api](https://github.com/binimum/hifi-api) instance, set its address instead of logging in. The instance holds the Tidal accounts, so octo-fiesta needs no token store, and the quality setting works the same.
+
+```env
+MUSIC_SERVICE=Tidal
+TIDAL_HIFI_API_URL=http://hifi-api:8000
+```
+
+This replaces the former SquidWTF provider. See [Configuration](Configuration#self-hosted-hifi-api-instance) for the details.
 
 ### Quality Options
 

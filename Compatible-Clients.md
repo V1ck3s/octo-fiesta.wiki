@@ -77,7 +77,7 @@ For the best experience with octo-fiesta:
 2. **Disable offline mode** - Offline modes bypass the server, preventing streaming provider integration
 3. **Set quality to "Original"** - Let octo-fiesta handle quality selection based on your configuration
 
-Items from streaming services display a small provider badge next to the title, such as `DEEZER`, `QOBUZ`, `TIDAL`, `YANDEX` or `SQUIDWTF`, to distinguish them from local music. These badges do not imply that every provider was tested.
+Items from streaming services display a small provider badge next to the title, such as `DEEZER`, `QOBUZ`, `TIDAL` or `YANDEX`, to distinguish them from local music. These badges do not imply that every provider was tested.
 
 iOS, iPadOS, macOS and tvOS share the same Subsonic client. The reported tests were performed on iOS only. Linux, Windows and Android have not been tested.
 

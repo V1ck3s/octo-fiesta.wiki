@@ -66,7 +66,6 @@ octo-fiesta/
 │   │   ├── SubsonicSettings.cs
 │   │   ├── DeezerSettings.cs
 │   │   ├── QobuzSettings.cs
-│   │   ├── SquidWTFSettings.cs
 │   │   ├── TidalSettings.cs
 │   │   ├── YandexSettings.cs
 │   │   └── LyricsSettings.cs
@@ -75,9 +74,6 @@ octo-fiesta/
 │   │   └── DownloadStatus.cs
 │   ├── Search/
 │   │   └── SearchResult.cs
-│   ├── SquidWTF/                          # SquidWTF API response models
-│   │   ├── QobuzApiResponses.cs
-│   │   └── TidalApiResponses.cs
 │   ├── Tidal/                             # Tidal API response models
 │   │   └── TidalApiResponses.cs
 │   └── Subsonic/
@@ -105,12 +101,10 @@ octo-fiesta/
 │   │   ├── QobuzMetadataService.cs
 │   │   ├── QobuzBundleService.cs
 │   │   └── QobuzStartupValidator.cs
-│   ├── SquidWTF/                          # SquidWTF provider (Qobuz/Tidal)
-│   │   ├── SquidWTFDownloadService.cs
-│   │   ├── SquidWTFMetadataService.cs
-│   │   ├── SquidWTFCaptchaSolver.cs       # Qobuz proof-of-work captcha
-│   │   └── SquidWTFStartupValidator.cs
-│   ├── Tidal/                             # Tidal provider (own account, OAuth)
+│   ├── Tidal/                             # Tidal provider (own account or hifi-api)
+│   │   ├── ITidalApi.cs                   # Where the provider reads Tidal from
+│   │   ├── TidalOfficialApi.cs            # Tidal's own API with the account's tokens
+│   │   ├── TidalHifiApi.cs                # Self-hosted hifi-api instance
 │   │   ├── TidalAuthService.cs            # Device flow, token renewal, country code
 │   │   ├── TidalTokenStore.cs             # Persisted OAuth tokens
 │   │   ├── TidalLoginCommand.cs           # --tidal-login helper

@@ -1,6 +1,6 @@
 This guide explains how to obtain the Tidal OAuth tokens required to configure octo-fiesta with the Tidal provider.
 
-> **Status.** This page documents the native Tidal provider, which talks to Tidal's own API with your account. It is unrelated to the deprecated [SquidWTF](Supported-Music-Providers#squidwtf) Tidal backend, which relied on public third-party instances holding somebody else's credentials.
+> **Status.** This page documents the Tidal provider talking to Tidal's own API with your account. If you run a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance instead, there is nothing to log in to here, see [Configuration](Configuration#self-hosted-hifi-api-instance).
 
 ## Prerequisites
 
@@ -260,4 +260,4 @@ Notes on the flow.
 
 ---
 
-**Note:** Unlike the deprecated SquidWTF provider, this one streams from your own Tidal account. Your subscription tier, and not a shared public instance, determines what you can download.
+**Note:** The provider streams from your own Tidal account, so your subscription tier determines what you can download.

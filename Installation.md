@@ -11,7 +11,7 @@ This guide covers all installation methods for octo-fiesta.
   - **Tidal**: OAuth device login, no token to copy ([see guide](Getting-Tidal-Credentials-(OAuth-Tokens)))
   - **Yandex Music**: OAuth token ([see guide](Getting-Yandex-Credentials-(OAuth-Token)))
   - **SquidWTF** (deprecated, upstream services down): No credentials needed
-- Docker and Docker Compose (recommended) **or** [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) for manual installation
+- Docker and Docker Compose (recommended) **or** [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for manual installation
 
 ---
 

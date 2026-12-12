@@ -13,6 +13,7 @@
 | [Supported Music Providers](Supported-Music-Providers) | [Getting Qobuz Credentials](Getting-Qobuz-Credentials-(User-ID-&-Token)) | [Download Structure & Metadata](Download-Structure-and-Metadata) |
 | [Playlists](Playlists) | [Getting Tidal Credentials](Getting-Tidal-Credentials-(OAuth-Tokens)) | [Development & Contributing](Development-and-Contributing) |
 | | [Getting Yandex Credentials](Getting-Yandex-Credentials-(OAuth-Token)) | |
+| | [Getting Apple Music Credentials](Getting-Apple-Music-Credentials-(alacarte-Token)) | |
 
 ---
 
@@ -31,21 +32,13 @@
 
 ## Architecture
 
-```
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│  Subsonic       │────▶│   Octo-Fiesta    │────▶│   Navidrome     │
-│  Client         │◀────│   (Proxy)        │◀────│   Server        │
-└─────────────────┘     └────────┬─────────┘     └─────────────────┘
-                                 │
-                                 ▼
-                        ┌──────────────────────────────┐
-                        │ Music Providers              │
-                        │  - Deezer                    │
-                        │  - Qobuz                     │
-                        │  - Tidal                     │
-                        │  - Yandex Music              │
-                        │  - Apple Music               │
-                        └──────────────────────────────┘
+```mermaid
+flowchart LR
+    client["Subsonic client"] <--> octo["octo-fiesta<br/>proxy"]
+    octo <--> navidrome["Navidrome<br/>Subsonic server"]
+    octo -- "search, stream" --> providers["Music providers"]
+    octo -- "downloads" --> library[("Music library")]
+    navidrome -- "scans" --> library
 ```
 
 ---
@@ -65,6 +58,7 @@
 - **[Getting Qobuz Credentials (User ID & Token)](Getting-Qobuz-Credentials-(User-ID-&-Token))** - How to obtain your Qobuz credentials
 - **[Getting Tidal Credentials (OAuth Tokens)](Getting-Tidal-Credentials-(OAuth-Tokens))** - How to run the Tidal device login
 - **[Getting Yandex Credentials (OAuth Token)](Getting-Yandex-Credentials-(OAuth-Token))** - How to obtain your Yandex OAuth token
+- **[Getting Apple Music Credentials (alacarte Token)](Getting-Apple-Music-Credentials-(alacarte-Token))** - How to connect alacarte and get its integration token
 
 Tidal can also go through a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance, which needs no login, see [Configuration](Configuration#self-hosted-hifi-api-instance).
 

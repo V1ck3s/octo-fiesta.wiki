@@ -10,7 +10,7 @@ This guide covers all installation methods for octo-fiesta.
   - **Qobuz**: User ID + User Auth Token from browser localStorage ([see guide](Getting-Qobuz-Credentials-(User-ID-&-Token)))
   - **Tidal**: OAuth device login, no token to copy ([see guide](Getting-Tidal-Credentials-(OAuth-Tokens))), or the address of a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance
   - **Yandex Music**: OAuth token ([see guide](Getting-Yandex-Credentials-(OAuth-Token)))
-  - **Apple Music**: a running [alacarte](https://github.com/norifm/alacarte) instance signed in to your Apple ID, and the token of its octo-fiesta integration ([see details](Supported-Music-Providers#apple-music))
+  - **Apple Music**: a running [alacarte](https://github.com/norifm/alacarte) instance signed in to your Apple ID, and the token of its octo-fiesta integration ([see guide](Getting-Apple-Music-Credentials-(alacarte-Token)))
 - Docker and Docker Compose (recommended) **or** [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for manual installation
 
 ---

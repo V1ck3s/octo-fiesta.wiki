@@ -295,7 +295,7 @@ If not specified or unavailable, the highest available quality is used.
 
 ## Apple Music Settings
 
-Apple Music goes through a self-hosted [alacarte](https://github.com/norifm/alacarte) instance. See [Supported Music Providers](Supported-Music-Providers#apple-music) for how the two work together.
+Apple Music goes through a self-hosted [alacarte](https://github.com/norifm/alacarte) instance. See [Getting Apple Music Credentials (alacarte Token)](Getting-Apple-Music-Credentials-(alacarte-Token)) for how to set it up.
 
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|

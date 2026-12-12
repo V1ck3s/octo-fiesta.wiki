@@ -12,7 +12,7 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 | [Qobuz](#qobuz) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Tidal](#tidal) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
-| [Apple Music](#apple-music) | Through alacarte | ALAC 24-bit/192kHz | Yes | Yes |
+| [Apple Music](#apple-music) | Yes | ALAC 24-bit/192kHz | Yes | Yes |
 
 ---
 
@@ -239,10 +239,6 @@ alacarte answers the searches and the catalog pages. When a song is played, octo
 
 ### Configuration
 
-1. Run alacarte and sign in to your Apple ID in its Settings.
-2. In alacarte, open Settings → Integrations, turn on the octo-fiesta integration and copy its token.
-3. Mount alacarte's music folder in octo-fiesta. With both in the same Compose file, the host folder alacarte writes to also goes in octo-fiesta's `volumes`, for example `- ./alacarte/music:/alacarte-music`.
-
 ```env
 MUSIC_SERVICE=AppleMusic
 APPLE_MUSIC_ALACARTE_URL=http://alacarte-web:7373
@@ -250,7 +246,9 @@ APPLE_MUSIC_API_TOKEN=token_from_alacarte
 APPLE_MUSIC_ALACARTE_MUSIC_PATH=/alacarte-music
 ```
 
-octo-fiesta needs to be allowed to delete files in alacarte's folder. When alacarte runs with `PUID` and `PGID`, give octo-fiesta the same user, otherwise the files stay behind in alacarte's folder after being copied.
+### Getting Credentials
+
+alacarte signs in to the Apple ID, and its octo-fiesta integration gives the token octo-fiesta uses. See [Getting Apple Music Credentials (alacarte Token)](Getting-Apple-Music-Credentials-(alacarte-Token)) for detailed instructions.
 
 ---
 

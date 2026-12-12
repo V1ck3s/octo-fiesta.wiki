@@ -108,6 +108,36 @@ GET /rest/stream?id=ext-qobuz-song-12345678&u=user&p=pass&v=1.16.1&c=myapp
 
 ---
 
+### `GET /rest/getArtistInfo` and `GET /rest/getArtistInfo2`
+
+**Description:** Get an artist's biography, images and similar artists.
+
+**Enhancement:** Navidrome only lists the similar artists the library holds. The artists the provider finds similar are added after them, up to `count`, and open like any external artist. Navidrome lists the artists missing from the library under the id `-1` when the client asks for them with `includeNotPresent`, and those the provider also gives are replaced by the provider's. Turned off with `EXTERNAL_SIMILAR_ARTISTS=false`.
+
+**Parameters:**
+| Parameter | Description |
+|-----------|-------------|
+| `id` | Artist ID (local or external) |
+| `count` | Maximum number of similar artists, 20 by default |
+
+---
+
+### `GET /rest/getSimilarSongs` and `GET /rest/getSimilarSongs2`
+
+**Description:** Get songs similar to a song, an album or an artist. Clients call it when they start an instant mix or a radio.
+
+**Enhancement:** The provider's own radio started from the same song or artist is mixed with the songs Navidrome finds in the library, one after the other, up to `count`. A library song is looked up on the provider by the download it came from, or by its ISRC, title and artist. An album starts the radio of its artist. The provider's songs the library already holds are left out.
+
+Clients play the song a radio starts from first and remove it from the answer themselves, so the provider's copy of that song is left out. Under another id it would play twice. Every song played from the radio is downloaded. Turned off with `EXTERNAL_SIMILAR_SONGS=false`. See [Supported Music Providers](Supported-Music-Providers#radios-and-similar-artists) for what each provider offers.
+
+**Parameters:**
+| Parameter | Description |
+|-----------|-------------|
+| `id` | Song, album or artist ID (local or external) |
+| `count` | Maximum number of songs, 50 by default |
+
+---
+
 ### `GET /rest/getCoverArt`
 
 **Description:** Get cover art for songs, albums, or artists.

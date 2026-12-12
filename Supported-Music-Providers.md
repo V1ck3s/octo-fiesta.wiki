@@ -252,6 +252,22 @@ alacarte signs in to the Apple ID, and its octo-fiesta integration gives the tok
 
 ---
 
+## Radios and Similar Artists
+
+Instant mixes and radios get the provider's own radio, and artist pages get its similar artists. Each provider offers these through a different part of its catalogue.
+
+| Provider | Radio from a song | Radio from an artist | Similar artists |
+|----------|-------------------|----------------------|-----------------|
+| Deezer | Track mix of the Deezer app | Artist radio | Yes |
+| Qobuz | Track radio | Artist radio | Yes |
+| Tidal | Track radio, or Tidal's recommendations when the track has none | Artist radio | Yes |
+| Yandex Music | Similar tracks | No | Yes |
+| Apple Music | No | No | No |
+
+alacarte does not give Apple Music's radios or similar artists, so Apple Music only gets those Navidrome finds in the library.
+
+---
+
 ## Choosing a Provider
 
 ### For beginners / Testing

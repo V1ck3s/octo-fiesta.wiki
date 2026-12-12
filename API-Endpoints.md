@@ -138,6 +138,8 @@ GET /rest/stream?id=ext-qobuz-song-12345678&u=user&p=pass&v=1.16.1&c=myapp
 | `albumId` | Album ID to star |
 | `artistId` | Artist ID to star |
 
+Favorites are kept by Navidrome, which only knows the artists of the library. Starring an external artist stars the library artist of the same name, and the external artist page then shows it as starred. An artist the library does not have cannot be starred, and the client gets an error instead of a star that would be lost.
+
 ---
 
 ### `GET /rest/getPlaylist`

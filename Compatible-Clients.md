@@ -8,39 +8,39 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 
 ### Desktop
 
-| Client | Platform | Notes |
-|--------|----------|-------|
-| [Aonsoku](https://github.com/victoralvesf/aonsoku) | Web | Excellent compatibility, recommended for testing |
-| [Feishin](https://github.com/jeffvli/feishin) | Windows, macOS, Linux | Use **Subsonic** protocol (not Navidrome) when adding the server |
-| [Supersonic](https://github.com/dweymouth/supersonic) | Windows, macOS, Linux | Modern Go-based client |
-| [Subplayer](https://github.com/peguerosdc/subplayer) | Web | Lightweight web player |
-| [Aurial](https://github.com/shrimpza/aurial) | Web | Simple web-based player |
-| [NaviBeat](https://navibeat.app) | Windows, macOS, Linux |  |
-| [Navis](https://github.com/Porthorion/Navis) | Windows, macOS, Linux |  |
-| [Rufin](https://github.com/rufin-app/rufin) | Windows, macOS, Linux | Global search needs version 0.10.0 or later. Enable it in Appearance > Sidebar Items > Search |
+| Client | Platform |
+|--------|----------|
+| [Aonsoku](https://github.com/victoralvesf/aonsoku) | Web |
+| [Feishin](https://github.com/jeffvli/feishin) | Windows, macOS, Linux |
+| [Supersonic](https://github.com/dweymouth/supersonic) | Windows, macOS, Linux |
+| [Subplayer](https://github.com/peguerosdc/subplayer) | Web |
+| [Aurial](https://github.com/shrimpza/aurial) | Web |
+| [NaviBeat](https://navibeat.app) | Windows, macOS, Linux |
+| [Navis](https://github.com/Porthorion/Navis) | Windows, macOS, Linux |
+| [Rufin](https://github.com/rufin-app/rufin) | Windows, macOS, Linux |
 
 ### Android
 
-| Client | Notes |
-|--------|-------|
-| [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on iOS) |
-| [Tempus](https://github.com/eddyizm/tempus) | Open-source Android client |
-| [Substreamer](https://substreamerapp.com/) | Feature-rich Android app |
-| [Yuzic](https://github.com/yuzicapp/yuzic) |  |
-| [Wavio](https://github.com/Joel-Mercier/wavio) |  |
-| [Navis](https://github.com/Porthorion/Navis) |  |
-| [NaviBeat](https://navibeat.app) |  |
-| [Rufin](https://github.com/rufin-app/rufin) | Also available on desktop |
+| Client |
+|--------|
+| [Navic](https://github.com/paigely/Navic) |
+| [Tempus](https://github.com/eddyizm/tempus) |
+| [Substreamer](https://substreamerapp.com/) |
+| [Yuzic](https://github.com/yuzicapp/yuzic) |
+| [Wavio](https://github.com/Joel-Mercier/wavio) |
+| [Navis](https://github.com/Porthorion/Navis) |
+| [NaviBeat](https://navibeat.app) |
+| [Rufin](https://github.com/rufin-app/rufin) |
 
 ### iOS
 
-| Client | Notes |
-|--------|-------|
-| [Navic](https://github.com/paigely/Navic) | Modern Material 3 Expressive client (also available on Android) |
-| [Narjo](https://www.reddit.com/r/NarjoApp/) | Community-driven iOS client |
-| [BeatsX](https://apps.apple.com/app/beatsx-a-subsonic-client/id6740871790) | Modern iOS Subsonic client |
-| [Yuzic](https://github.com/yuzicapp/yuzic) |  |
-| [NaviBeat](https://navibeat.app) |  |
+| Client |
+|--------|
+| [Navic](https://github.com/paigely/Navic) |
+| [Narjo](https://www.reddit.com/r/NarjoApp/) |
+| [BeatsX](https://apps.apple.com/app/beatsx-a-subsonic-client/id6740871790) |
+| [Yuzic](https://github.com/yuzicapp/yuzic) |
+| [NaviBeat](https://navibeat.app) |
 
 ---
 

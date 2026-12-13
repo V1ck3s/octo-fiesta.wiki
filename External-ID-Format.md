@@ -15,7 +15,7 @@ ext-{provider}-{type}-{id}
 | Component | Description | Values |
 |-----------|-------------|--------|
 | `ext` | Prefix indicating external content | Always `ext` |
-| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `tidal`, `yandex`, `applemusic` |
+| `{provider}` | Streaming provider identifier | `deezer`, `qobuz`, `tidal`, `yandex`, `applemusic`, `youtubemusic` |
 | `{type}` | Content type | `song`, `album`, `artist`, `playlist` |
 | `{id}` | Provider-specific ID | Numeric or alphanumeric |
 
@@ -32,6 +32,7 @@ ext-{provider}-{type}-{id}
 | Tidal | `ext-tidal-song-77712242` |
 | Yandex | `ext-yandex-song-12345678` |
 | Apple Music | `ext-applemusic-song-1440833098` |
+| YouTube Music | `ext-youtubemusic-song-fa5IWHDbftI` |
 
 ### Albums
 
@@ -42,6 +43,7 @@ ext-{provider}-{type}-{id}
 | Tidal | `ext-tidal-album-77712233` |
 | Yandex | `ext-yandex-album-3456789` |
 | Apple Music | `ext-applemusic-album-1440833007` |
+| YouTube Music | `ext-youtubemusic-album-MPREb_7ltM34kr0mH` |
 
 ### Artists
 
@@ -52,6 +54,7 @@ ext-{provider}-{type}-{id}
 | Tidal | `ext-tidal-artist-12345` |
 | Yandex | `ext-yandex-artist-789012` |
 | Apple Music | `ext-applemusic-artist-5468295` |
+| YouTube Music | `ext-youtubemusic-artist-UCRr1xG_2WIDs18a6cIiCxeA` |
 
 ### Playlists
 
@@ -62,6 +65,7 @@ ext-{provider}-{type}-{id}
 | Tidal | `ext-tidal-playlist-1c5d01ed-4f05-40c4-bd28-0f73099e9648` |
 | Yandex | `ext-yandex-playlist-1023456789` |
 | Apple Music | `ext-applemusic-playlist-pl.f4d106fed2bd41149aaacabb233eb5eb` |
+| YouTube Music | `ext-youtubemusic-playlist-PLqmMe-kkl4c3OAYDkBdoPPctCyRAsNe1f` |
 
 Playlists are also addressed with the shorter `pl-{provider}-{externalId}` form used by the
 starring and M3U synchronisation code, for example `pl-tidal-1c5d01ed-4f05-40c4-bd28-0f73099e9648`.
@@ -136,6 +140,13 @@ The ids are the same through a self-hosted hifi-api instance.
 - **Albums:** Numeric (e.g., `1440833007`)
 - **Artists:** Numeric (e.g., `5468295`)
 - **Playlists:** Starting with `pl.` (e.g., `pl.f4d106fed2bd41149aaacabb233eb5eb`)
+
+### YouTube Music
+
+- **Songs:** The 11 characters of the video id (e.g., `fa5IWHDbftI`)
+- **Albums:** Starting with `MPREb_` (e.g., `MPREb_7ltM34kr0mH`)
+- **Artists:** The channel id, starting with `UC` (e.g., `UCRr1xG_2WIDs18a6cIiCxeA`)
+- **Playlists:** The playlist id, often starting with `PL` or `OLAK5uy_` (e.g., `PLqmMe-kkl4c3OAYDkBdoPPctCyRAsNe1f`)
 
 ---
 

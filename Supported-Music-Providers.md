@@ -13,6 +13,7 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 | [Tidal](#tidal) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
 | [Apple Music](#apple-music) | Yes | ALAC 24-bit/192kHz | Yes | Yes |
+| [YouTube Music](#youtube-music) | No | AAC 128 kbps | No | Yes |
 
 ---
 
@@ -252,6 +253,38 @@ alacarte signs in to the Apple ID, and its octo-fiesta integration gives the tok
 
 ---
 
+## YouTube Music
+
+[YouTube Music](https://music.youtube.com/) reads its catalog and downloads its songs without an account. The songs are downloaded with [YoutubeExplode](https://github.com/Tyrrrz/YoutubeExplode), and neither ffmpeg nor yt-dlp is needed.
+
+### Advantages
+
+- **No account** - Nothing to configure besides `MUSIC_SERVICE`
+- **Large catalog** - Albums from labels, and songs found only on YouTube
+- **Playlist support** - Search YouTube Music playlists, or paste a music.youtube.com or youtube.com playlist link
+- **Radios and similar artists** - The radio YouTube Music plays after a song or an artist, and the artists their fans also like
+
+### Limitations
+
+- **AAC 128 kbps** - YouTube serves this quality without an account. The 256 kbps of YouTube Music Premium needs a signed-in session, which the app octo-fiesta presents itself as cannot use
+- **YouTube changes** - YouTube changes what it asks of the apps it serves now and then. Downloads then stop until octo-fiesta updates YoutubeExplode. The startup validation checks that the catalog answers and that a song can be streamed
+- **Fewer tags** - YouTube Music gives no ISRC, genre or disc number. With `MUSICBRAINZ_LOOKUP=true`, the ISRC of the recording MusicBrainz finds by title, artist and duration is written in the file
+- **Age-restricted videos** - They cannot be downloaded
+
+### Metadata
+
+Album pages give the title, artists, year, release type, track numbers and cover. The description of a recording delivered by a label adds the label, the copyright line, the release date and the writers when the song is downloaded. Playlists can also hold videos uploaded by YouTube users, which are tagged with the channel as artist and no album.
+
+Without an account, YouTube Music lists the official music video of an album track when there is one. octo-fiesta downloads the recording itself instead, which the track's credits link to.
+
+### Configuration
+
+```env
+MUSIC_SERVICE=YouTubeMusic
+```
+
+---
+
 ## Radios and Similar Artists
 
 Instant mixes and radios get the provider's own radio, and artist pages get its similar artists. Each provider offers these through a different part of its catalogue.
@@ -263,6 +296,7 @@ Instant mixes and radios get the provider's own radio, and artist pages get its 
 | Tidal | Track radio, or Tidal's recommendations when the track has none | Artist radio | Yes |
 | Yandex Music | Similar tracks | No | Yes |
 | Apple Music | No | No | No |
+| YouTube Music | Radio of the song | Radio of the artist | Yes |
 
 alacarte does not give Apple Music's radios or similar artists, so Apple Music only gets those Navidrome finds in the library.
 

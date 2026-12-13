@@ -122,6 +122,12 @@ octo-fiesta/
 │   │   ├── AppleMusicDownloadService.cs   # Moves alacarte's files into the library
 │   │   ├── AppleMusicMetadataService.cs
 │   │   └── AppleMusicStartupValidator.cs
+│   ├── YouTubeMusic/                      # YouTube Music provider, without an account
+│   │   ├── YouTubeMusicClient.cs          # music.youtube.com's private API
+│   │   ├── YouTubeMusicParser.cs          # Reads its search, album, artist and playlist pages
+│   │   ├── YouTubeMusicDownloadService.cs # Streams through YoutubeExplode
+│   │   ├── YouTubeMusicMetadataService.cs
+│   │   └── YouTubeMusicStartupValidator.cs
 │   ├── Lyrics/                            # Synced lyrics (LRCLIB)
 │   ├── Local/                             # Local library
 │   │   ├── ILocalLibraryService.cs

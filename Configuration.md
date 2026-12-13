@@ -17,14 +17,14 @@ Configuration can be done via:
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server. With Docker, `localhost` is the octo-fiesta container itself, so use the Navidrome container name or the host's IP address | *required* |
-| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex` or `AppleMusic` | `Deezer` |
+| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, `AppleMusic` or `YouTubeMusic` | `Deezer` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album. The new file takes the folder and name of the old one, only its extension may change, and keeps its tags, so a library sorted or retagged with Picard or beets stays as it is. The old file is kept if the provider has nothing better or if the new one differs in length by more than 5 seconds | `false` |
 | `Subsonic:StarMode` | `STAR_MODE` | What starring a song or album from a streaming provider does. `Download` downloads it to the library. `DownloadAndFavorite` also adds it to the Subsonic server's favorites once the library scan has picked it up. Items already in the library are always added to the favorites | `Download` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |
 | `Subsonic:DisableLibraryScan` | `DISABLE_LIBRARY_SCAN` | Skip triggering a Subsonic library scan after a download completes | `false` |
 | `Subsonic:ReuseLibraryTracks` | `REUSE_LIBRARY_TRACKS` | Play a recording the library already holds on another album, such as a hit that is also on a compilation, instead of downloading it again. Set to `false` to download every album in full, at the cost of duplicate files | `true` |
 | `Subsonic:MetadataCacheMinutes` | `METADATA_CACHE_MINUTES` | Minutes the provider's searches, songs, albums, artists and playlists are kept in memory. Pages opened again load at once and the provider is asked far less often. Memory use stays under about 50 MB. `0` asks the provider every time | `10` |
-| `Subsonic:MusicBrainzLookup` | `MUSICBRAINZ_LOOKUP` | Look up each downloaded track on MusicBrainz, the recording by its ISRC and the release by its barcode, and write both ids in the tags. Scrobblers such as multi-scrobbler use them to find the cover on the Cover Art Archive. MusicBrainz allows one request per second, so each track takes about a second longer to be written. A track MusicBrainz does not know is written without them | `false` |
+| `Subsonic:MusicBrainzLookup` | `MUSICBRAINZ_LOOKUP` | Look up each downloaded track on MusicBrainz, the recording by its ISRC and the release by its barcode, and write both ids in the tags. Scrobblers such as multi-scrobbler use them to find the cover on the Cover Art Archive. MusicBrainz allows one request per second, so each track takes about a second longer to be written. A track MusicBrainz does not know is written without them. A track its provider gives no ISRC for, such as on YouTube Music, gets the one of the recording found by its title, artist and duration | `false` |
 | `Subsonic:ExternalSimilarSongs` | `EXTERNAL_SIMILAR_SONGS` | Mix the provider's radio into the instant mixes and radios clients start from a song or an artist. Every song played from it is downloaded, so a long radio fills the library. See [getSimilarSongs](API-Endpoints#get-restgetsimilarsongs-and-get-restgetsimilarsongs2) | `true` |
 | `Subsonic:ExternalSimilarArtists` | `EXTERNAL_SIMILAR_ARTISTS` | Add the artists the provider finds similar to the similar artists of an artist page. Nothing is downloaded until a song is played | `true` |
 | `Subsonic:ExternalAdminsOnly` | `EXTERNAL_ADMINS_ONLY` | Only Subsonic admins see and download music from the streaming provider. Other users get their library as if octo-fiesta were not there, with no search results, downloads or quality upgrades from the provider | `false` |
@@ -106,7 +106,7 @@ FOLDER_TEMPLATE={artistLetter}/{artist}/{album}/{track} - {title}
 
 #### Per-provider download path
 
-Every provider downloads into `Library:DownloadPath`. Declaring `<Provider>:DownloadPath` sends one of them to a directory of its own while the others keep using the shared one. The accepted provider names are `Deezer`, `Qobuz`, `Tidal`, `Yandex` and `AppleMusic`.
+Every provider downloads into `Library:DownloadPath`. Declaring `<Provider>:DownloadPath` sends one of them to a directory of its own while the others keep using the shared one. The accepted provider names are `Deezer`, `Qobuz`, `Tidal`, `Yandex`, `AppleMusic` and `YouTubeMusic`.
 
 ```bash
 # Deezer writes to its own folder, every other provider keeps the shared path
@@ -132,7 +132,7 @@ One thing to keep in mind. Your music server has to index the extra directory, o
 
 **How external playlists work:**
 
-1. Search for playlists from Deezer, Qobuz, Tidal, Yandex or Apple Music using the global search in your Subsonic client
+1. Search for playlists from Deezer, Qobuz, Tidal, Yandex, Apple Music or YouTube Music using the global search in your Subsonic client
 2. When you "star" (favorite) a playlist, octo-fiesta automatically downloads all tracks
 3. An M3U playlist file is created in `{DownloadPath}/playlists/` with relative paths to downloaded tracks
 4. Individual tracks are added to the M3U as they are played or downloaded
@@ -309,6 +309,12 @@ The format of the files is set in alacarte's own settings.
 
 ---
 
+## YouTube Music Settings
+
+YouTube Music needs no account and has no settings of its own. Set `MUSIC_SERVICE=YouTubeMusic`, and songs are saved in AAC at 128 kbps. See [Supported Music Providers](Supported-Music-Providers#youtube-music) for its limits.
+
+---
+
 ## Configuration Examples
 
 ### Docker with Qobuz
@@ -449,6 +455,7 @@ If you define environment variables **directly** (e.g. in a custom Docker Compos
 | `APPLE_MUSIC_ALACARTE_URL` | `AppleMusic__AlacarteUrl` | `AppleMusic:AlacarteUrl` |
 | `APPLE_MUSIC_API_TOKEN` | `AppleMusic__ApiToken` | `AppleMusic:ApiToken` |
 | `APPLE_MUSIC_ALACARTE_MUSIC_PATH` | `AppleMusic__AlacarteMusicPath` | `AppleMusic:AlacarteMusicPath` |
+| `YOUTUBE_MUSIC_DOWNLOAD_PATH` | `YouTubeMusic__DownloadPath` | `YouTubeMusic:DownloadPath` |
 | `FOLDER_TEMPLATE` | `Subsonic__FolderTemplate` | `Subsonic:FolderTemplate` |
 | `DISABLE_LIBRARY_SCAN` | `Subsonic__DisableLibraryScan` | `Subsonic:DisableLibraryScan` |
 | `TRUSTED_PROXIES` | `Subsonic__TrustedProxies` | `Subsonic:TrustedProxies` |

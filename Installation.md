@@ -5,7 +5,7 @@ This guide covers all installation methods for octo-fiesta.
 ## Requirements
 
 - A running Subsonic-compatible server (developed and tested with [Navidrome](https://www.navidrome.org/))
-- Credentials for at least one music provider:
+- Credentials for at least one music provider, unless you use YouTube Music, which needs none:
   - **Deezer**: ARL token from browser cookies ([see guide](Getting-Deezer-Credentials-(ARL-Token)))
   - **Qobuz**: User ID + User Auth Token from browser localStorage ([see guide](Getting-Qobuz-Credentials-(User-ID-&-Token)))
   - **Tidal**: OAuth device login, no token to copy ([see guide](Getting-Tidal-Credentials-(OAuth-Tokens))), or the address of a self-hosted [hifi-api](https://github.com/binimum/hifi-api) instance
@@ -37,7 +37,7 @@ SUBSONIC_URL=http://your-navidrome-server:4533
 # Path where downloaded songs will be stored on the host
 DOWNLOAD_PATH=./downloads
 
-# Music service provider (Deezer, Qobuz, Tidal, Yandex or AppleMusic)
+# Music service provider (Deezer, Qobuz, Tidal, Yandex, AppleMusic or YouTubeMusic)
 MUSIC_SERVICE=Deezer
 
 # === External Playlists (optional) ===

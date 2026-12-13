@@ -12,7 +12,7 @@ octo-fiesta acts as a proxy between your Subsonic client and Navidrome server. M
 Client → octo-fiesta (proxy) → Navidrome
                 ↓
          Streaming Provider
-         (Deezer/Qobuz/Tidal/Yandex/Apple Music)
+         (Deezer/Qobuz/Tidal/Yandex/Apple Music/YouTube Music)
 ```
 
 ---
@@ -222,6 +222,7 @@ External (streaming provider) content uses typed IDs to distinguish from local c
 - `tidal` - Tidal content
 - `yandex` - Yandex Music content
 - `applemusic` - Apple Music content
+- `youtubemusic` - YouTube Music content
 
 **Legacy format:** `ext-deezer-{id}` (assumes song type) is also supported for backward compatibility.
 

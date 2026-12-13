@@ -17,7 +17,7 @@ Configuration can be done via:
 | Setting | `.env` Variable | Description | Default |
 |---------|-----------------|-------------|---------|
 | `Subsonic:Url` | `SUBSONIC_URL` | URL of your Navidrome/Subsonic server. With Docker, `localhost` is the octo-fiesta container itself, so use the Navidrome container name or the host's IP address | *required* |
-| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, `AppleMusic` or `YouTubeMusic` | `Deezer` |
+| `Subsonic:MusicService` | `MUSIC_SERVICE` | Music provider to use: `Deezer`, `Qobuz`, `Tidal`, `Yandex`, `AppleMusic` or `YouTubeMusic`. Deezer was the default before YouTube Music, so an installation that relied on it needs `MUSIC_SERVICE=Deezer` to keep it | `YouTubeMusic` |
 | `Subsonic:AutoUpgradeQuality` | `AUTO_UPGRADE_QUALITY` | Re-download existing MP3 tracks as FLAC when higher quality is available. In `Album` download mode, playing one track also upgrades the rest of its album. The new file takes the folder and name of the old one, only its extension may change, and keeps its tags, so a library sorted or retagged with Picard or beets stays as it is. The old file is kept if the provider has nothing better or if the new one differs in length by more than 5 seconds | `false` |
 | `Subsonic:StarMode` | `STAR_MODE` | What starring a song or album from a streaming provider does. `Download` downloads it to the library. `DownloadAndFavorite` also adds it to the Subsonic server's favorites once the library scan has picked it up. Items already in the library are always added to the favorites | `Download` |
 | `Subsonic:FolderTemplate` | `FOLDER_TEMPLATE` | Template for organizing downloaded files into folders | `{artist}/{album}/{track} - {title}` |

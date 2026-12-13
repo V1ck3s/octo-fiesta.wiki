@@ -37,7 +37,7 @@ SUBSONIC_URL=http://your-navidrome-server:4533
 # Path where downloaded songs will be stored on the host
 DOWNLOAD_PATH=./downloads
 
-# Music service provider (Deezer, Qobuz, Tidal, Yandex, AppleMusic or YouTubeMusic)
+# Music service provider (Deezer, Qobuz, Tidal, Yandex, AppleMusic or YouTubeMusic, default: YouTubeMusic)
 MUSIC_SERVICE=Deezer
 
 # === External Playlists (optional) ===

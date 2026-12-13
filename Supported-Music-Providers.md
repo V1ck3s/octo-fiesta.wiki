@@ -8,12 +8,12 @@ octo-fiesta supports multiple music streaming providers. This page details each 
 
 | Provider | Credentials Required | Max Quality | Hi-Res Support | Playlist Support |
 |----------|---------------------|-------------|----------------|------------------|
-| [Deezer](#deezer) (default) | Yes | FLAC 16-bit | No | Yes |
+| [Deezer](#deezer) | Yes | FLAC 16-bit | No | Yes |
 | [Qobuz](#qobuz) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Tidal](#tidal) | Yes | FLAC 24-bit/192kHz | Yes | Yes |
 | [Yandex Music](#yandex-music) | Yes | FLAC 16-bit | No | Yes |
 | [Apple Music](#apple-music) | Yes | ALAC 24-bit/192kHz | Yes | Yes |
-| [YouTube Music](#youtube-music) | No | AAC 128 kbps | No | Yes |
+| [YouTube Music](#youtube-music) (default) | No | AAC 128 kbps | No | Yes |
 
 ---
 
@@ -306,10 +306,12 @@ alacarte does not give Apple Music's radios or similar artists, so Apple Music o
 
 ### For beginners / Testing
 
-**Recommended: Deezer**
-- Free account is enough to get an ARL token
-- Large catalog, FLAC 16-bit with a paid plan
+**Recommended: YouTube Music**
+- No account and nothing to configure
+- Large catalog, AAC 128 kbps
 - The default provider
+
+**Or Deezer**, whose free account is enough to get an ARL token, with FLAC 16-bit on a paid plan.
 
 ### For best quality
 

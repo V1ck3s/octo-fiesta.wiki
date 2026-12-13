@@ -38,7 +38,7 @@ octo-fiesta works with any Subsonic-compatible client. This page lists tested cl
 |--------|
 | [Navic](https://github.com/paigely/Navic) |
 | [Narjo](https://www.reddit.com/r/NarjoApp/) |
-| [BeatsX](https://apps.apple.com/app/beatsx-a-subsonic-client/id6740871790) |
+| [BeatsX](https://apps.apple.com/app/beatsx/id6834966722) |
 | [Yuzic](https://github.com/yuzicapp/yuzic) |
 | [NaviBeat](https://navibeat.app) |
 

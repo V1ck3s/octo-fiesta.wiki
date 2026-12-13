@@ -97,7 +97,7 @@ Playlists are stored as M3U files in the `playlists/` subdirectory:
 
 ## Embedded Metadata
 
-octo-fiesta embeds comprehensive metadata in downloaded files using ID3v2 (MP3) or Vorbis comments (FLAC).
+octo-fiesta embeds comprehensive metadata in downloaded files using ID3v2 for MP3, Vorbis comments for FLAC, and iTunes atoms for M4A. The label, the barcode and the separate artists are written in all three formats.
 
 ### Basic Information
 
@@ -155,6 +155,7 @@ octo-fiesta embeds comprehensive metadata in downloaded files using ID3v2 (MP3) 
 |-----|-------------|---------|
 | Copyright | Copyright notice | `© 1991 Elektra Records` |
 | Label | Record label | `Elektra` |
+| Explicit | iTunes advisory in FLAC and M4A files, `1` for explicit and `0` for not explicit, left out when the provider does not tell | `1` |
 
 ---
 

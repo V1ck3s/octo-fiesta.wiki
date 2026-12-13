@@ -105,6 +105,16 @@ docker-compose pull
 docker-compose up -d
 ```
 
+### Verifying the image
+
+Every image on `ghcr.io/v1ck3s/octo-fiesta` is built by the repository's GitHub Actions workflow, which signs its build provenance with [Sigstore](https://www.sigstore.dev/). The signature names the repository, the commit and the workflow run the image comes from, so an image built anywhere else fails the check. With the [GitHub CLI](https://cli.github.com/):
+
+```bash
+gh attestation verify oci://ghcr.io/v1ck3s/octo-fiesta:latest --owner V1ck3s
+```
+
+Replace `latest` with the tag you run, such as a version or `dev`. Images published before the signing was added have no provenance and fail the check.
+
 ---
 
 ## Manual Installation

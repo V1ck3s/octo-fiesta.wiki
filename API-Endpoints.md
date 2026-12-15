@@ -126,9 +126,11 @@ GET /rest/stream?id=ext-qobuz-song-12345678&u=user&p=pass&v=1.16.1&c=myapp
 
 **Description:** Get songs similar to a song, an album or an artist. Clients call it when they start an instant mix or a radio.
 
-**Enhancement:** The provider's own radio started from the same song or artist is mixed with the songs Navidrome finds in the library, one after the other, up to `count`. A library song is looked up on the provider by the download it came from, or by its ISRC, title and artist. An album starts the radio of its artist. The provider's songs the library already holds are left out.
+**Enhancement:** The provider's own radio started from the same song or artist is mixed with the songs Navidrome finds in the library, one after the other, up to `count`. A library song is looked up on the provider by the download it came from, or by its ISRC, title and artist. An album starts the radio of its artist. The provider's songs Navidrome already gives are left out.
 
-Clients play the song a radio starts from first and remove it from the answer themselves, so the provider's copy of that song is left out. Under another id it would play twice. Every song played from the radio is downloaded. Turned off with `EXTERNAL_SIMILAR_SONGS=false`. See [Supported Music Providers](Supported-Music-Providers#radios-and-similar-artists) for what each provider offers.
+With `SIMILAR_SONGS_MODE=Provider`, a song, an album or an artist of the library gets the provider's radio alone, in its own order, as external ones always do. Navidrome's answer is only used when the provider has no radio. `SIMILAR_SONGS_MODE=Library` turns the provider's radio off.
+
+Clients play the song a radio starts from first and remove it from the answer themselves, so the provider's copy of that song is left out. Under another id it would play twice. Every song played from the radio is downloaded. See [Supported Music Providers](Supported-Music-Providers#radios-and-similar-artists) for what each provider offers.
 
 **Parameters:**
 | Parameter | Description |
